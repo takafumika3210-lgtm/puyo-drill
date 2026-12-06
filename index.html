@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GTR上部 4手トレーニング</title>
+  <title>GTR 11連鎖 15手トレーニング</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -14,7 +14,9 @@
       --accent: #38bdf8;
       --danger: #ef4444;
       --success: #22c55e;
-      --cell-size: min(11.5vw, 44px);
+      --warn: #f59e0b;
+      /* 12段がスマホ縦画面に収まるサイズ計算 */
+      --cell-size: min(9.8vw, 37px);
     }
 
     * {
@@ -25,7 +27,7 @@
 
     body {
       margin: 0;
-      padding: 8px;
+      padding: 6px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -36,10 +38,10 @@
 
     .app {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     /* 問題切替タブ */
@@ -52,7 +54,7 @@
       background: var(--panel);
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 6px 2px;
       font-size: 11px;
       font-weight: 700;
@@ -64,62 +66,54 @@
       border-color: var(--accent);
     }
 
-    /* 説明・ステータスバー */
+    /* ステータスバー */
     .info-bar {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      line-height: 1.4;
+      padding: 5px 8px;
+      font-size: 11px;
+      line-height: 1.35;
     }
     .info-title {
       font-weight: 700;
       color: var(--accent);
-      margin-bottom: 2px;
       display: flex;
       justify-content: space-between;
     }
     .status-msg {
-      margin-top: 4px;
+      margin-top: 2px;
       font-weight: 700;
-      min-height: 18px;
+      min-height: 16px;
     }
     .status-msg.ok { color: var(--success); }
     .status-msg.err { color: var(--danger); }
     .status-msg.warn { color: #facc15; }
 
-    /* メイン領域：左に盤面、右上にネクスト */
+    /* メイン領域：左に12段盤面、右上にNEXT＆メニュー */
     .stage {
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* 盤面エリア */
     .board-wrap {
       background: #020617;
       border: 2px solid var(--border);
       border-radius: 10px;
       padding: 4px;
-      position: relative;
+      transition: border-color 0.2s;
     }
-
-    /* ツモ操作ガイド列（最上段） */
-    .active-row {
-      display: grid;
-      grid-template-columns: repeat(6, var(--cell-size));
-      height: calc(var(--cell-size) * 1.1);
-      border-bottom: 1px dashed #334155;
-      margin-bottom: 2px;
-      position: relative;
+    .board-wrap.fire-mode {
+      border-color: #f97316;
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
     }
 
     .board {
       display: grid;
       grid-template-columns: repeat(6, var(--cell-size));
-      grid-template-rows: repeat(10, var(--cell-size));
+      grid-template-rows: repeat(12, var(--cell-size));
       gap: 1px;
       background: #1e293b;
     }
@@ -133,6 +127,12 @@
       align-items: center;
       justify-content: center;
     }
+    .board-wrap.fire-mode .cell {
+      cursor: pointer;
+    }
+    .board-wrap.fire-mode .cell:hover {
+      background: #1e293b;
+    }
 
     .col-nums {
       display: grid;
@@ -144,26 +144,26 @@
       color: var(--muted);
     }
 
-    /* 右上サイドパネル（NEXT・連鎖数・補助ボタン） */
+    /* 右上サイドパネル */
     .side-panel {
       width: 96px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .next-box {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 6px;
+      border-radius: 9px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .next-label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--muted);
       letter-spacing: 0.05em;
@@ -173,28 +173,28 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 4px;
+      padding: 3px;
       background: #0f172a;
-      border-radius: 8px;
-      width: 48px;
-      min-height: 70px;
+      border-radius: 7px;
+      width: 44px;
+      min-height: 60px;
       justify-content: center;
     }
     .next-pair.small {
-      transform: scale(0.82);
+      transform: scale(0.8);
       opacity: 0.85;
-      min-height: 58px;
+      min-height: 50px;
     }
 
     .chain-box {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px;
+      border-radius: 9px;
+      padding: 5px;
       text-align: center;
     }
     .chain-num {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.1;
@@ -207,14 +207,14 @@
     .sub-btns {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .sub-btn {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 4px;
+      border-radius: 7px;
+      padding: 7px 4px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
@@ -227,11 +227,16 @@
       background: linear-gradient(135deg, #f97316, #ef4444);
       border: none;
       color: #fff;
-      padding: 10px 4px;
-      font-size: 12px;
+      padding: 9px 4px;
+      font-size: 11px;
+    }
+    .sub-btn.restore {
+      background: #0284c7;
+      border: none;
+      color: #fff;
     }
     .sub-btn:disabled {
-      opacity: 0.4;
+      opacity: 0.35;
       cursor: not-allowed;
     }
 
@@ -244,11 +249,11 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12px;
       color: #fff;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
-      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.35), inset 2px 2px 5px rgba(255, 255, 255, 0.35);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.35), inset 2px 2px 4px rgba(255, 255, 255, 0.35);
+      transition: transform 0.12s, opacity 0.12s;
     }
     .puyo.R { background: #ef4444; }
     .puyo.G { background: #22c55e; }
@@ -257,7 +262,7 @@
     .puyo.P { background: #a855f7; }
 
     .puyo.ghost {
-      opacity: 0.38;
+      opacity: 0.4;
       border: 2px dashed #fff;
       box-shadow: none;
     }
@@ -265,11 +270,11 @@
       position: absolute;
       width: 78%;
       height: 78%;
-      opacity: 0.32;
+      opacity: 0.34;
       border: 2px dotted #fff;
       box-shadow: none;
       pointer-events: none;
-      font-size: 11px;
+      font-size: 10px;
     }
     .puyo.pop {
       transform: scale(1.18);
@@ -277,31 +282,29 @@
       outline: 2px solid #fff;
     }
     .puyo.mini {
-      width: 28px;
-      height: 28px;
-      font-size: 11px;
+      width: 24px;
+      height: 24px;
+      font-size: 10px;
     }
     .puyo.pivot-mark {
       outline: 2px solid #fff;
     }
 
-    /* スマホ下部コントロール */
+    /* 下部コントロール（通常モード） */
     .controls {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-top: 2px;
+      gap: 5px;
     }
     .ctrl-btn {
       background: #334155;
       color: #fff;
       border: 1px solid #475569;
-      border-radius: 12px;
-      padding: 14px 4px;
-      font-size: 15px;
+      border-radius: 10px;
+      padding: 13px 4px;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
-      active: transform scale(0.96);
     }
     .ctrl-btn:active {
       background: #475569;
@@ -315,6 +318,76 @@
     .ctrl-btn:disabled {
       opacity: 0.35;
     }
+
+    /* 発火テスト専用パネル（色＆列指定） */
+    .fire-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: #1e1b2e;
+      border: 1px solid #f97316;
+      border-radius: 10px;
+      padding: 8px;
+    }
+    .fire-panel.show {
+      display: flex;
+    }
+    .fire-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .fire-colors {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      justify-content: center;
+    }
+    .color-pick {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .color-pick.R { background: #ef4444; }
+    .color-pick.G { background: #22c55e; }
+    .color-pick.B { background: #3b82f6; }
+    .color-pick.Y { background: #eab308; color: #1e293b; }
+    .color-pick.P { background: #a855f7; }
+    .color-pick.selected {
+      border-color: #fff;
+      transform: scale(1.12);
+      box-shadow: 0 0 8px rgba(255,255,255,0.6);
+    }
+    .fire-cols {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+    .col-drop-btn {
+      background: #f97316;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 2px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .col-drop-btn:active {
+      transform: scale(0.95);
+    }
+    .col-drop-btn:disabled {
+      opacity: 0.4;
+    }
   </style>
 </head>
 <body>
@@ -326,19 +399,18 @@
         <span id="probTitle"></span>
         <span id="remainText"></span>
       </div>
-      <div id="probDesc" style="color: var(--muted); font-size: 11px;"></div>
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
     <div class="stage">
-      <div class="board-wrap">
+      <div class="board-wrap" id="boardWrap">
         <div class="board" id="board"></div>
         <div class="col-nums">
           <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
         </div>
       </div>
 
-      <!-- 右上：ネクストぷよ & 操作補助 -->
+      <!-- 右上：NEXTぷよ & 操作補助 -->
       <div class="side-panel">
         <div class="next-box">
           <div class="next-label">NEXT</div>
@@ -349,105 +421,114 @@
 
         <div class="chain-box">
           <div class="chain-num" id="chainNum">0</div>
-          <div class="chain-sub">連鎖 (目標:<span id="goalNum">0</span>)</div>
+          <div class="chain-sub">連鎖 (目標:<span id="goalNum">11</span>+)</div>
         </div>
 
         <div class="sub-btns">
-          <button class="sub-btn fire" id="btnFire">発火テスト</button>
+          <button class="sub-btn fire" id="btnFireMode">発火テスト</button>
+          <button class="sub-btn restore" id="btnRestoreFire" style="display:none;">発火前に戻す</button>
           <button class="sub-btn" id="btnUndo">1手戻す</button>
           <button class="sub-btn" id="btnHint">ヒント: OFF</button>
+          <button class="sub-btn" id="btnReshuffle">配牌変更</button>
           <button class="sub-btn" id="btnReset">リセット</button>
         </div>
       </div>
     </div>
 
-    <div class="controls">
+    <!-- 通常操作コントロール -->
+    <div class="controls" id="normalControls">
       <button class="ctrl-btn" id="btnLeft">←</button>
       <button class="ctrl-btn" id="btnRotL">↺左</button>
       <button class="ctrl-btn drop" id="btnDrop">落とす</button>
       <button class="ctrl-btn" id="btnRotR">↻右</button>
       <button class="ctrl-btn" id="btnRight">→</button>
     </div>
+
+    <!-- 発火テスト専用コントロール（色と列を指定） -->
+    <div class="fire-panel" id="firePanel">
+      <div class="fire-row">
+        <span style="font-size:11px;font-weight:700;color:#fdba74;">発火色:</span>
+        <div class="fire-colors" id="fireColors"></div>
+      </div>
+      <div class="fire-cols" id="fireCols"></div>
+    </div>
   </div>
 
   <script>
     // =========================================================================
-    // 【教材データ定義】新しい問題を追加したい場合は、この配列にオブジェクトを追加してください。
-    // 座標は [列(1〜6), 段(1〜10: 下から数える), 色('R'|'G'|'B'|'Y'|'P')]
-    // tsumoQueue の各ペアは [軸ぷよ色, 子ぷよ色]
+    // 【教材データ定義】
+    // 座標は [列(1〜6), 段(1〜12: 下から数える), 色('R'|'G'|'B'|'Y'|'P')]
+    // fixedTsumos: 最初の定型練習用ツモ（残り手数は4色ランダムで自動補充）
     // =========================================================================
-    const BASE_GTR = [
+    const TOTAL_MOVES = 15;
+    const RANDOM_COLORS = ['R', 'G', 'B', 'Y']; // 上部実戦用の4色
+
+    // 右側まで完成済みのフル土台（先折りGTR 5連鎖 ＋ 右下青雪崩 1連鎖 ＝ 6連鎖確定）
+    const FULL_GTR_NADARE_BASE = [
+      // 1〜3列: 先折りGTR土台
       [1,1,'R'],[1,2,'B'],[1,3,'B'],
       [2,1,'R'],[2,2,'B'],[2,3,'R'],
       [3,1,'G'],[3,2,'R'],[3,3,'G'],
-      [4,1,'G'],[4,2,'G']
+      // 4〜6列: 右側土台（緑→黄→紫）
+      [4,1,'G'],[4,2,'G'],[4,3,'Y'],
+      [5,1,'Y'],[5,2,'Y'],[5,3,'P'],
+      [6,1,'P'],[6,2,'Y'],[6,3,'P'],[6,4,'P'],
+      // 右下青雪崩（6連鎖目）
+      [4,4,'B'],[5,4,'B'],[6,5,'B'],[6,6,'B']
     ];
 
     const PROBLEMS = [
       {
         id: 'q1',
         tab: '①座布団+L',
-        title: '① 座布団＋L字（王道4手）',
-        goalChains: 5,
-        desc: '1〜3列に黄座布団を敷き、その上に緑L字と落とし黄を乗せる基本形。',
-        initial: BASE_GTR,
-        tsumoQueue: [['Y','Y'], ['Y','B'], ['G','G'], ['G','Y']],
-        triggerDrops: [{ col: 2, color: 'G' }],
+        title: '① 座布団＋L字 → 11連鎖へ',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','Y'], ['Y','B'], ['G','G'], ['G','Y']],
         hints: [[2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'B'],[2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y']]
       },
       {
         id: 'q2',
         tab: '②青ゾロ縦3',
-        title: '② 青ゾロ対処・2列目縦3',
-        goalChains: 5,
-        desc: '2列3段の赤を絶縁シートにして青ゾロを2列目に縦置き。4列目以降を空ける。',
-        initial: BASE_GTR,
-        tsumoQueue: [['Y','Y'], ['B','B'], ['Y','B'], ['B','Y']],
-        triggerDrops: [{ col: 3, color: 'B' }],
+        title: '② 青ゾロ2列縦3 → 11連鎖へ',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','Y'], ['B','B'], ['Y','B'], ['B','Y']],
         hints: [[1,4,'Y'],[1,5,'Y'],[2,4,'B'],[2,5,'B'],[1,6,'Y'],[1,7,'B'],[2,6,'B'],[2,7,'Y']]
       },
       {
         id: 'q3',
         tab: '③L字+縦3',
-        title: '③ 1〜3列完結・L字＋縦3',
-        goalChains: 5,
-        desc: '座布団を敷かずに1〜2列の黄L字＋3列目の紫縦3でコンパクトにまとめる。',
-        initial: BASE_GTR,
-        tsumoQueue: [['Y','B'], ['Y','Y'], ['P','P'], ['P','Y']],
-        triggerDrops: [{ col: 2, color: 'P' }],
+        title: '③ L字＋紫縦3 → 11連鎖へ',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','B'], ['Y','Y'], ['P','P'], ['P','Y']],
         hints: [[1,4,'Y'],[1,5,'B'],[2,4,'Y'],[2,5,'Y'],[3,4,'P'],[3,5,'P'],[3,6,'P'],[3,7,'Y']]
       },
       {
         id: 'q4',
-        tab: '④11連鎖仕上げ',
-        title: '④ 11連鎖盤面・仕上げ4手',
+        tab: '④フリー15手',
+        title: '④ 右側完成・自由15手チャレンジ',
         goalChains: 11,
-        desc: '1〜3列目の上部（8個）を仕上げ、5列目の黄発火から11連鎖を完走させる。',
-        initial: [
-          [1,1,'R'],[1,2,'B'],[1,3,'B'],[1,4,'Y'],[1,5,'Y'],
-          [2,1,'R'],[2,2,'B'],[2,3,'R'],[2,4,'B'],[2,5,'B'],
-          [3,1,'G'],[3,2,'R'],[3,3,'G'],[3,4,'R'],[3,5,'R'],[3,6,'G'],[3,7,'G'],
-          [4,1,'G'],[4,2,'G'],[4,3,'Y'],[4,4,'B'],[4,5,'G'],[4,6,'Y'],[4,7,'Y'],[4,8,'G'],
-          [5,1,'Y'],[5,2,'Y'],[5,3,'P'],[5,4,'B'],[5,5,'Y'],
-          [6,1,'P'],[6,2,'Y'],[6,3,'P'],[6,4,'P'],[6,5,'B'],[6,6,'B']
-        ],
-        tsumoQueue: [['B','Y'], ['R','B'], ['Y','B'], ['B','R']],
-        triggerDrops: [{ col: 5, color: 'Y' }, { col: 5, color: 'Y' }],
-        hints: [[1,6,'B'],[1,7,'Y'],[2,6,'R'],[2,7,'B'],[1,8,'Y'],[1,9,'B'],[2,8,'B'],[3,8,'R']]
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [],
+        hints: []
       }
     ];
 
     // =========================================================================
-    // コアロジック（盤面: COLS=6, ROWS=10 / y=0が最下段）
+    // コアロジック（表示12段・内部13段 / y=0が最下段）
     // =========================================================================
     const COLS = 6;
-    const ROWS = 10;
+    const VISIBLE_ROWS = 12;
+    const INTERNAL_ROWS = 13;
 
     let currentProbIdx = 0;
     let grid = [];
+    let tsumoQueue = [];
     let tsumoIdx = 0;
-    let activeX = 2; // 0〜5 (初期は3列目)
-    let activeRot = 0; // 0:上, 1:右, 2:下, 3:左
+    let activeX = 2;
+    let activeRot = 0;
     let history = [];
     let showHint = false;
     let isSimulating = false;
@@ -455,10 +536,15 @@
     let currentChain = 0;
     let poppingSet = new Set();
 
+    // 発火テストモード用状態
+    let isFireMode = false;
+    let fireColor = 'Y';
+    let preFireSnapshot = null;
+
     const $ = (id) => document.getElementById(id);
 
     function createEmptyGrid() {
-      return Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+      return Array.from({ length: INTERNAL_ROWS }, () => Array(COLS).fill(null));
     }
 
     function cloneGrid(g) {
@@ -469,24 +555,41 @@
       return PROBLEMS[currentProbIdx];
     }
 
-    function loadProblem(idx) {
+    function randColor() {
+      return RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)];
+    }
+
+    function buildTsumoQueue(prob) {
+      const q = prob.fixedTsumos.map(pair => [...pair]);
+      while (q.length < TOTAL_MOVES) {
+        q.push([randColor(), randColor()]);
+      }
+      return q;
+    }
+
+    function loadProblem(idx, keepQueue = false) {
       currentProbIdx = idx;
       const p = getProb();
       grid = createEmptyGrid();
       p.initial.forEach(([c, r, color]) => {
-        if (r - 1 >= 0 && r - 1 < ROWS && c - 1 >= 0 && c - 1 < COLS) {
+        if (r - 1 >= 0 && r - 1 < INTERNAL_ROWS && c - 1 >= 0 && c - 1 < COLS) {
           grid[r - 1][c - 1] = color;
         }
       });
+      if (!keepQueue || tsumoQueue.length === 0) {
+        tsumoQueue = buildTsumoQueue(p);
+      }
       tsumoIdx = 0;
       activeX = 2;
       activeRot = 0;
       history = [];
       isSimulating = false;
       isBusted = false;
+      isFireMode = false;
+      preFireSnapshot = null;
       currentChain = 0;
       poppingSet.clear();
-      setStatus('4手を配置して「発火テスト」を押してください', '');
+      setStatus('右側完成済み(6連鎖土台)。最大15手で11連鎖以上を組もう！', '');
       renderTabs();
       render();
     }
@@ -497,45 +600,39 @@
       el.className = 'status-msg ' + (type || '');
     }
 
-    // 現在のツモの [軸x, 子x, 順序] を計算
     function getTsumoPlacement(x, rot) {
-      const p = getProb();
-      if (tsumoIdx >= p.tsumoQueue.length) return null;
-      const [pivotColor, subColor] = p.tsumoQueue[tsumoIdx];
+      if (tsumoIdx >= tsumoQueue.length) return null;
+      const [pivotColor, subColor] = tsumoQueue[tsumoIdx];
       let sx = x;
       if (rot === 1) sx = x + 1;
       if (rot === 3) sx = x - 1;
       return { px: x, sx, rot, pivotColor, subColor };
     }
 
-    function getDropRow(g, col) {
-      for (let r = 0; r < ROWS; r++) {
+    function getDropRow(g, col, maxRow = VISIBLE_ROWS) {
+      for (let r = 0; r < maxRow; r++) {
         if (!g[r][col]) return r;
       }
       return -1;
     }
 
-    // 落下プレビュー座標を取得
     function getGhostCells() {
+      if (isFireMode || isSimulating || isBusted) return [];
       const t = getTsumoPlacement(activeX, activeRot);
-      if (!t || isSimulating || isBusted) return [];
+      if (!t) return [];
       const temp = cloneGrid(grid);
       const res = [];
-
       const put = (col, color, isPivot) => {
-        const r = getDropRow(temp, col);
+        const r = getDropRow(temp, col, VISIBLE_ROWS);
         if (r === -1) return false;
         temp[r][col] = color;
         res.push({ c: col, r, color, isPivot });
         return true;
       };
-
       if (t.rot === 2) {
-        // 子が下
         put(t.sx, t.subColor, false);
         put(t.px, t.pivotColor, true);
       } else {
-        // 軸が下、または横並び
         put(t.px, t.pivotColor, true);
         put(t.sx, t.subColor, false);
       }
@@ -543,7 +640,7 @@
     }
 
     function moveX(dx) {
-      if (isSimulating || isBusted || tsumoIdx >= getProb().tsumoQueue.length) return;
+      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       let nx = activeX + dx;
       let sx = nx + (activeRot === 1 ? 1 : activeRot === 3 ? -1 : 0);
       if (nx < 0 || nx >= COLS || sx < 0 || sx >= COLS) return;
@@ -552,10 +649,9 @@
     }
 
     function rotate(dir) {
-      if (isSimulating || isBusted || tsumoIdx >= getProb().tsumoQueue.length) return;
+      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       let nRot = (activeRot + dir + 4) % 4;
       let nx = activeX;
-      // 壁蹴り処理
       if (nRot === 1 && nx >= COLS - 1) nx = COLS - 2;
       if (nRot === 3 && nx <= 0) nx = 1;
       activeX = nx;
@@ -564,37 +660,34 @@
     }
 
     function dropTsumo() {
-      if (isSimulating || isBusted || tsumoIdx >= getProb().tsumoQueue.length) return;
+      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       const ghosts = getGhostCells();
       if (ghosts.length < 2) {
-        setStatus('これ以上この列には積めません', 'err');
+        setStatus('これ以上この列には積めません（12段上限）', 'err');
         return;
       }
 
-      history.push({ grid: cloneGrid(grid), tsumoIdx, isBusted });
-      ghosts.forEach(({ c, r, color }) => {
-        grid[r][c] = color;
-      });
+      history.push({ grid: cloneGrid(grid), tsumoIdx });
+      ghosts.forEach(({ c, r, color }) => { grid[r][c] = color; });
       tsumoIdx++;
       activeX = 2;
       activeRot = 0;
 
-      // 配置直後の暴発チェック
       const groups = findMatches(grid);
       if (groups.length > 0) {
         isBusted = true;
         poppingSet = new Set(groups.flat().map(([r, c]) => `${r},${c}`));
-        setStatus('⚠️ 暴発しました！「1手戻す」で修正してください', 'err');
-      } else if (tsumoIdx >= getProb().tsumoQueue.length) {
-        setStatus('4手配置完了！「発火テスト」で連鎖を確認しよう', 'ok');
+        setStatus('⚠️ 暴発しました！「1手戻す」で修正できます', 'err');
+      } else if (tsumoIdx >= tsumoQueue.length) {
+        setStatus('15手完了！「発火テスト」で色と列を選んで確認しよう', 'ok');
       } else {
-        setStatus(`残り ${getProb().tsumoQueue.length - tsumoIdx} 手`, '');
+        setStatus(`残り ${tsumoQueue.length - tsumoIdx} 手（いつでも発火テスト可）`, '');
       }
       render();
     }
 
     function undo() {
-      if (isSimulating || history.length === 0) return;
+      if (isSimulating || isFireMode || history.length === 0) return;
       const prev = history.pop();
       grid = prev.grid;
       tsumoIdx = prev.tsumoIdx;
@@ -607,13 +700,101 @@
       render();
     }
 
-    // 4連結探索（BFS）
+    // =========================================================================
+    // 発火テストモード（任意の色・任意の列へ1個ずつ落として検証）
+    // =========================================================================
+    function toggleFireMode() {
+      if (isSimulating || isBusted) return;
+      if (!isFireMode) {
+        isFireMode = true;
+        preFireSnapshot = cloneGrid(grid);
+        currentChain = 0;
+        poppingSet.clear();
+        setStatus('【発火モード】下の色を選び、落としたい列(1〜6)をタップ！', 'warn');
+      } else {
+        exitFireMode(true);
+      }
+      render();
+    }
+
+    function exitFireMode(restore) {
+      if (isSimulating) return;
+      if (restore && preFireSnapshot) {
+        grid = cloneGrid(preFireSnapshot);
+      }
+      isFireMode = false;
+      preFireSnapshot = null;
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus('発火前の盤面に戻しました。続けて配置できます', '');
+      render();
+    }
+
+    function restoreBeforeFire() {
+      if (isSimulating || !preFireSnapshot) return;
+      grid = cloneGrid(preFireSnapshot);
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus('発火前にリセットしました。別の色や列を試せます', 'warn');
+      render();
+    }
+
+    async function dropFirePuyo(colIdx) {
+      if (!isFireMode || isSimulating) return;
+      // 発火時は13段目（幽霊段）まで置けるようにする
+      const r = getDropRow(grid, colIdx, INTERNAL_ROWS);
+      if (r === -1) {
+        setStatus(`${colIdx + 1}列目はこれ以上置けません`, 'err');
+        return;
+      }
+
+      isSimulating = true;
+      grid[r][colIdx] = fireColor;
+      render();
+
+      const firstMatches = findMatches(grid);
+      if (firstMatches.length === 0) {
+        isSimulating = false;
+        setStatus(`${colIdx + 1}列目に ${fireColor} を追加（続けてもう1個置けます）`, 'warn');
+        render();
+        return;
+      }
+
+      // 連鎖スタート
+      await sleep(220);
+      while (true) {
+        const matches = findMatches(grid);
+        if (matches.length === 0) break;
+        currentChain++;
+        poppingSet = new Set(matches.flat().map(([mr, mc]) => `${mr},${mc}`));
+        setStatus(`🔥 ${currentChain} 連鎖！`, 'warn');
+        render();
+        await sleep(340);
+
+        matches.flat().forEach(([mr, mc]) => { grid[mr][mc] = null; });
+        poppingSet.clear();
+        applyGravity(grid);
+        render();
+        await sleep(260);
+      }
+
+      isSimulating = false;
+      const goal = getProb().goalChains;
+      if (currentChain >= goal) {
+        setStatus(`🎉 ${currentChain}連鎖 達成！（目標 ${goal}連鎖 クリア！）`, 'ok');
+      } else {
+        setStatus(`結果: ${currentChain}連鎖（目標: ${goal}連鎖）「発火前に戻す」で再調整可`, 'err');
+      }
+      render();
+    }
+
+    // 4連結探索（BFS：13段目は通常のぷよぷよルール同様、消去判定外にするためVISIBLE_ROWSまで探索）
     function findMatches(g) {
-      const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
+      const visited = Array.from({ length: VISIBLE_ROWS }, () => Array(COLS).fill(false));
       const matches = [];
       const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
 
-      for (let r = 0; r < ROWS; r++) {
+      for (let r = 0; r < VISIBLE_ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const color = g[r][c];
           if (!color || visited[r][c]) continue;
@@ -625,7 +806,7 @@
             group.push([cr, cc]);
             for (const [dr, dc] of dirs) {
               const nr = cr + dr, nc = cc + dc;
-              if (nr >= 0 && nr < ROWS && nc >= 0 && nc < COLS && !visited[nr][nc] && g[nr][nc] === color) {
+              if (nr >= 0 && nr < VISIBLE_ROWS && nc >= 0 && nc < COLS && !visited[nr][nc] && g[nr][nc] === color) {
                 visited[nr][nc] = true;
                 q.push([nr, nc]);
               }
@@ -640,7 +821,7 @@
     function applyGravity(g) {
       for (let c = 0; c < COLS; c++) {
         let writeR = 0;
-        for (let r = 0; r < ROWS; r++) {
+        for (let r = 0; r < INTERNAL_ROWS; r++) {
           if (g[r][c]) {
             const val = g[r][c];
             g[r][c] = null;
@@ -653,47 +834,6 @@
 
     const sleep = (ms) => new Promise(res => setTimeout(res, ms));
 
-    async function fireTest() {
-      if (isSimulating || isBusted) return;
-      const p = getProb();
-      history.push({ grid: cloneGrid(grid), tsumoIdx, isBusted });
-      isSimulating = true;
-      currentChain = 0;
-      poppingSet.clear();
-
-      // 発火ぷよ投入
-      for (const td of p.triggerDrops) {
-        const r = getDropRow(grid, td.col - 1);
-        if (r !== -1) grid[r][td.col - 1] = td.color;
-      }
-      setStatus('発火！連鎖シミュレーション中...', 'warn');
-      render();
-      await sleep(320);
-
-      while (true) {
-        const matches = findMatches(grid);
-        if (matches.length === 0) break;
-        currentChain++;
-        poppingSet = new Set(matches.flat().map(([r, c]) => `${r},${c}`));
-        render();
-        await sleep(360);
-
-        matches.flat().forEach(([r, c]) => { grid[r][c] = null; });
-        poppingSet.clear();
-        applyGravity(grid);
-        render();
-        await sleep(280);
-      }
-
-      isSimulating = false;
-      if (currentChain >= p.goalChains) {
-        setStatus(`🎉 クリア！ ${currentChain}連鎖 達成！（1手戻すで再挑戦可）`, 'ok');
-      } else {
-        setStatus(`惜しい！ ${currentChain}連鎖（目標: ${p.goalChains}連鎖）1手戻すで確認しよう`, 'err');
-      }
-      render();
-    }
-
     // =========================================================================
     // レンダリング
     // =========================================================================
@@ -704,7 +844,7 @@
         const btn = document.createElement('button');
         btn.className = 'tab-btn' + (i === currentProbIdx ? ' active' : '');
         btn.textContent = p.tab;
-        btn.onclick = () => loadProblem(i);
+        btn.onclick = () => loadProblem(i, false);
         wrap.appendChild(btn);
       });
     }
@@ -716,7 +856,6 @@
         el.innerHTML = '<span style="font-size:10px;color:#475569;">END</span>';
         return;
       }
-      // 上に子ぷよ、下に軸ぷよ
       const sub = document.createElement('div');
       sub.className = `puyo mini ${pair[1]}`;
       sub.textContent = pair[1];
@@ -727,33 +866,61 @@
       el.appendChild(piv);
     }
 
+    function renderFireControls() {
+      const colorsEl = $('fireColors');
+      colorsEl.innerHTML = '';
+      ['R', 'G', 'B', 'Y', 'P'].forEach(col => {
+        const btn = document.createElement('button');
+        btn.className = `color-pick ${col}` + (fireColor === col ? ' selected' : '');
+        btn.textContent = col;
+        btn.onclick = () => { fireColor = col; renderFireControls(); };
+        colorsEl.appendChild(btn);
+      });
+
+      const colsEl = $('fireCols');
+      colsEl.innerHTML = '';
+      for (let c = 0; c < COLS; c++) {
+        const btn = document.createElement('button');
+        btn.className = 'col-drop-btn';
+        btn.textContent = `${c + 1}列`;
+        btn.disabled = isSimulating;
+        btn.onclick = () => dropFirePuyo(c);
+        colsEl.appendChild(btn);
+      }
+    }
+
     function render() {
       const p = getProb();
       $('probTitle').textContent = p.title;
-      $('probDesc').textContent = p.desc;
       $('goalNum').textContent = p.goalChains;
       $('chainNum').textContent = currentChain;
-      $('remainText').textContent = `手数: ${tsumoIdx}/${p.tsumoQueue.length}`;
+      $('remainText').textContent = `手数: ${tsumoIdx}/${tsumoQueue.length}`;
 
-      // 右上のNEXT表示（現在操作中＋次ツモをわかりやすく表示）
-      renderNextPair('next1', p.tsumoQueue[tsumoIdx]);
-      renderNextPair('next2', p.tsumoQueue[tsumoIdx + 1]);
+      renderNextPair('next1', tsumoQueue[tsumoIdx]);
+      renderNextPair('next2', tsumoQueue[tsumoIdx + 1]);
 
       const ghosts = getGhostCells();
       const ghostMap = new Map(ghosts.map(g => [`${g.r},${g.c}`, g]));
       const hintMap = new Map(p.hints.map(([c, r, color]) => [`${r-1},${c-1}`, color]));
 
+      const boardWrap = $('boardWrap');
+      boardWrap.className = 'board-wrap' + (isFireMode ? ' fire-mode' : '');
+
       const boardEl = $('board');
       boardEl.innerHTML = '';
 
-      // 上段(ROWS-1)から下段(0)へ描画
-      for (let r = ROWS - 1; r >= 0; r--) {
+      for (let r = VISIBLE_ROWS - 1; r >= 0; r--) {
         for (let c = 0; c < COLS; c++) {
           const cell = document.createElement('div');
           cell.className = 'cell';
           const key = `${r},${c}`;
 
-          if (showHint && hintMap.has(key) && !grid[r][c]) {
+          // 発火モード中は盤面のどのセルをタップしてもその列に落とせる
+          if (isFireMode) {
+            cell.onclick = () => dropFirePuyo(c);
+          }
+
+          if (showHint && !isFireMode && hintMap.has(key) && !grid[r][c]) {
             const h = document.createElement('div');
             h.className = `puyo hint ${hintMap.get(key)}`;
             h.textContent = hintMap.get(key);
@@ -777,14 +944,25 @@
         }
       }
 
-      const controlsDisabled = isSimulating || isBusted || tsumoIdx >= p.tsumoQueue.length;
+      // ボタン表示切替
+      $('normalControls').style.display = isFireMode ? 'none' : 'grid';
+      $('firePanel').className = 'fire-panel' + (isFireMode ? ' show' : '');
+      $('btnFireMode').textContent = isFireMode ? '発火終了' : '発火テスト';
+      $('btnRestoreFire').style.display = isFireMode ? 'block' : 'none';
+      $('btnRestoreFire').disabled = isSimulating;
+
+      const controlsDisabled = isSimulating || isBusted || isFireMode || tsumoIdx >= tsumoQueue.length;
       ['btnLeft', 'btnRight', 'btnRotL', 'btnRotR', 'btnDrop'].forEach(id => {
         $(id).disabled = controlsDisabled;
       });
-      $('btnFire').disabled = isSimulating || isBusted;
-      $('btnUndo').disabled = isSimulating || history.length === 0;
+      $('btnFireMode').disabled = isSimulating || isBusted;
+      $('btnUndo').disabled = isSimulating || isFireMode || history.length === 0;
       $('btnHint').textContent = showHint ? 'ヒント: ON' : 'ヒント: OFF';
       $('btnHint').className = 'sub-btn' + (showHint ? ' active' : '');
+      $('btnHint').disabled = isFireMode || p.hints.length === 0;
+      $('btnReshuffle').disabled = isSimulating;
+
+      if (isFireMode) renderFireControls();
     }
 
     // イベント登録
@@ -794,12 +972,15 @@
     $('btnRotR').onclick = () => rotate(1);
     $('btnDrop').onclick = dropTsumo;
     $('btnUndo').onclick = undo;
-    $('btnFire').onclick = fireTest;
-    $('btnReset').onclick = () => loadProblem(currentProbIdx);
+    $('btnFireMode').onclick = toggleFireMode;
+    $('btnRestoreFire').onclick = restoreBeforeFire;
+    $('btnReset').onclick = () => loadProblem(currentProbIdx, true); // 同じ配牌でやり直す
+    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false); // 新しい配牌でやり直す
     $('btnHint').onclick = () => { showHint = !showHint; render(); };
 
     // PCキーボード操作にも対応
     window.addEventListener('keydown', (e) => {
+      if (isFireMode) return;
       if (e.key === 'ArrowLeft') moveX(-1);
       else if (e.key === 'ArrowRight') moveX(1);
       else if (e.key === 'ArrowUp' || e.key === 'x' || e.key === 'X') rotate(1);
@@ -808,7 +989,7 @@
       else if (e.key === 'Backspace') undo();
     });
 
-    loadProblem(0);
+    loadProblem(0, false);
   </script>
 </body>
 </html>
