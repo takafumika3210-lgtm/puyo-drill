@@ -15,8 +15,7 @@
       --danger: #ef4444;
       --success: #22c55e;
       --warn: #f59e0b;
-      /* 12段がスマホ縦画面に収まるサイズ計算 */
-      --cell-size: min(9.8vw, 37px);
+      --cell-size: min(9.2vw, 35px);
     }
 
     * {
@@ -27,7 +26,7 @@
 
     body {
       margin: 0;
-      padding: 6px;
+      padding: 5px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -41,13 +40,13 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    /* 問題切替タブ */
+    /* 問題切替タブ（3列×2段） */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
     }
     .tab-btn {
@@ -55,8 +54,8 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 6px 2px;
-      font-size: 11px;
+      padding: 5px 2px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -64,6 +63,13 @@
       background: var(--accent);
       color: #0f172a;
       border-color: var(--accent);
+    }
+    .tab-btn.recovery {
+      border-color: #f59e0b;
+    }
+    .tab-btn.recovery.active {
+      background: #f59e0b;
+      color: #0f172a;
     }
 
     /* ステータスバー */
@@ -84,11 +90,51 @@
     .status-msg {
       margin-top: 2px;
       font-weight: 700;
-      min-height: 16px;
+      min-height: 15px;
     }
     .status-msg.ok { color: var(--success); }
     .status-msg.err { color: var(--danger); }
     .status-msg.warn { color: #facc15; }
+
+    /* ヒントON時のワンポイント＆色被り解説ボックス */
+    .hint-box {
+      display: none;
+      background: #172554;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #e0f2fe;
+    }
+    .hint-box.show {
+      display: block;
+    }
+    .hint-box-title {
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 2px;
+    }
+    .hint-conflict {
+      display: none;
+      margin-top: 4px;
+      padding: 4px 6px;
+      background: rgba(239, 68, 68, 0.18);
+      border-left: 3px solid #ef4444;
+      border-radius: 4px;
+      color: #fecaca;
+      font-weight: 700;
+    }
+    .hint-conflict.show {
+      display: block;
+    }
+    .hint-step-tip {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(125, 211, 252, 0.35);
+      color: #fef08a;
+      font-weight: 700;
+    }
 
     /* メイン領域：左に12段盤面、右上にNEXT＆メニュー */
     .stage {
@@ -149,18 +195,18 @@
       width: 96px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .next-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 4px;
+      padding: 5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
     .next-label {
       font-size: 9px;
@@ -177,30 +223,30 @@
       background: #0f172a;
       border-radius: 7px;
       width: 44px;
-      min-height: 60px;
+      min-height: 54px;
       justify-content: center;
     }
     .next-pair.small {
       transform: scale(0.8);
       opacity: 0.85;
-      min-height: 50px;
+      min-height: 46px;
     }
 
     .chain-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 5px;
+      padding: 4px;
       text-align: center;
     }
     .chain-num {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.1;
     }
     .chain-sub {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--muted);
     }
 
@@ -214,20 +260,20 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 7px;
-      padding: 7px 4px;
+      padding: 6px 4px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
     .sub-btn.active {
-      background: #475569;
+      background: #0369a1;
       border-color: var(--accent);
     }
     .sub-btn.fire {
       background: linear-gradient(135deg, #f97316, #ef4444);
       border: none;
       color: #fff;
-      padding: 9px 4px;
+      padding: 8px 4px;
       font-size: 11px;
     }
     .sub-btn.restore {
@@ -262,7 +308,7 @@
     .puyo.P { background: #a855f7; }
 
     .puyo.ghost {
-      opacity: 0.4;
+      opacity: 0.42;
       border: 2px dashed #fff;
       box-shadow: none;
     }
@@ -270,11 +316,25 @@
       position: absolute;
       width: 78%;
       height: 78%;
-      opacity: 0.34;
+      opacity: 0.36;
       border: 2px dotted #fff;
       box-shadow: none;
       pointer-events: none;
       font-size: 10px;
+    }
+    .ng-mark {
+      position: absolute;
+      inset: 2px;
+      border: 2px solid #ef4444;
+      background: rgba(239, 68, 68, 0.25);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 900;
+      pointer-events: none;
     }
     .puyo.pop {
       transform: scale(1.18);
@@ -282,8 +342,8 @@
       outline: 2px solid #fff;
     }
     .puyo.mini {
-      width: 24px;
-      height: 24px;
+      width: 23px;
+      height: 23px;
       font-size: 10px;
     }
     .puyo.pivot-mark {
@@ -301,7 +361,7 @@
       color: #fff;
       border: 1px solid #475569;
       border-radius: 10px;
-      padding: 13px 4px;
+      padding: 12px 4px;
       font-size: 14px;
       font-weight: 800;
       cursor: pointer;
@@ -319,7 +379,7 @@
       opacity: 0.35;
     }
 
-    /* 発火テスト専用パネル（色＆列指定） */
+    /* 発火テスト専用パネル */
     .fire-panel {
       display: none;
       flex-direction: column;
@@ -402,6 +462,14 @@
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
+    <!-- ヒントON時のみ表示されるワンポイント＆色被り解説 -->
+    <div class="hint-box" id="hintBox">
+      <div class="hint-box-title">💡 思考ガイド（なぜそう置くのか）</div>
+      <div id="hintSummary"></div>
+      <div class="hint-conflict" id="hintConflict"></div>
+      <div class="hint-step-tip" id="hintStepTip"></div>
+    </div>
+
     <div class="stage">
       <div class="board-wrap" id="boardWrap">
         <div class="board" id="board"></div>
@@ -444,7 +512,7 @@
       <button class="ctrl-btn" id="btnRight">→</button>
     </div>
 
-    <!-- 発火テスト専用コントロール（色と列を指定） -->
+    <!-- 発火テスト専用コントロール -->
     <div class="fire-panel" id="firePanel">
       <div class="fire-row">
         <span style="font-size:11px;font-weight:700;color:#fdba74;">発火色:</span>
@@ -457,53 +525,97 @@
   <script>
     // =========================================================================
     // 【教材データ定義】
-    // 座標は [列(1〜6), 段(1〜12: 下から数える), 色('R'|'G'|'B'|'Y'|'P')]
-    // fixedTsumos: 最初の定型練習用ツモ（残り手数は4色ランダムで自動補充）
+    // ngGuides: 手数(0始まり)ごとのNG座標配列 [[列, 段, 表示文字], ...]
+    // conflictNotes: 手数(0始まり)ごとの「どの色が被っているか」の警告文
     // =========================================================================
     const TOTAL_MOVES = 15;
-    const RANDOM_COLORS = ['R', 'G', 'B', 'Y']; // 上部実戦用の4色
+    const RANDOM_COLORS = ['R', 'G', 'B', 'Y'];
 
     // 右側まで完成済みのフル土台（先折りGTR 5連鎖 ＋ 右下青雪崩 1連鎖 ＝ 6連鎖確定）
     const FULL_GTR_NADARE_BASE = [
-      // 1〜3列: 先折りGTR土台
       [1,1,'R'],[1,2,'B'],[1,3,'B'],
       [2,1,'R'],[2,2,'B'],[2,3,'R'],
       [3,1,'G'],[3,2,'R'],[3,3,'G'],
-      // 4〜6列: 右側土台（緑→黄→紫）
       [4,1,'G'],[4,2,'G'],[4,3,'Y'],
       [5,1,'Y'],[5,2,'Y'],[5,3,'P'],
       [6,1,'P'],[6,2,'Y'],[6,3,'P'],[6,4,'P'],
-      // 右下青雪崩（6連鎖目）
       [4,4,'B'],[5,4,'B'],[6,5,'B'],[6,6,'B']
     ];
 
     const PROBLEMS = [
       {
         id: 'q1',
-        tab: '①座布団+L',
-        title: '① 座布団＋L字 → 11連鎖へ',
+        tab: '①座布団+右へ',
+        title: '① 座布団＋4列R-G縦置き（右へ伸ばす）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
-        fixedTsumos: [['Y','Y'], ['Y','B'], ['G','G'], ['G','Y']],
-        hints: [[2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'B'],[2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y']]
+        fixedTsumos: [['Y','Y'], ['Y','B'], ['G','G'], ['G','Y'], ['R','G']],
+        hints: [
+          [2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'B'],
+          [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y'],[4,5,'R'],[4,6,'G']
+        ],
+        hintSummary: '1列目を5段で早めに確定させ、緑L字の右（4列5段）を繋ぎ口にして5〜6列目の上部へ折り返す型です。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '1手目: 2〜3列に黄を横置きし、座布団の床を作ります。',
+          '2手目: 1列目に黄→青と縦置き。1列目4段の黄が絶縁シートになります。',
+          '3手目: 座布団の上に緑を縦置きし、L字の軸を作ります。',
+          '4手目: 3列目に緑→黄と縦置き。座布団落としの予約です。',
+          '5手目【要】: 4列目に赤(下)→緑(上)を縦置き！9連鎖目の入口が完成します。',
+          '6手目以降: 4列5段の赤(R)を右側から消すように5〜6列目で伸ばしましょう。'
+        ]
       },
       {
         id: 'q2',
-        tab: '②青ゾロ縦3',
-        title: '② 青ゾロ2列縦3 → 11連鎖へ',
+        tab: '②1列目高め',
+        title: '② 1列目高め（8段縦積み・挟み込み）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
-        fixedTsumos: [['Y','Y'], ['B','B'], ['Y','B'], ['B','Y']],
-        hints: [[1,4,'Y'],[1,5,'Y'],[2,4,'B'],[2,5,'B'],[1,6,'Y'],[1,7,'B'],[2,6,'B'],[2,7,'Y']]
+        fixedTsumos: [['Y','Y'], ['Y','G'], ['R','R'], ['G','Y'], ['R','G'], ['B','G']],
+        hints: [
+          [2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'G'],
+          [2,5,'R'],[3,5,'R'],[1,6,'G'],[1,7,'Y'],
+          [2,6,'R'],[2,7,'G'],[1,8,'B'],[2,8,'G']
+        ],
+        hintSummary: 'GTR発火用の青(B)を8段目まで温存し、1列目を縦に高く使って多重だけで9連鎖を確定させる型です。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '1手目: 2〜3列に黄を横置きし、座布団の土台を作ります。',
+          '2手目【要】: 1列目に黄→緑を縦置き。青を乗せず別色(緑)を積みます。',
+          '3手目: 2〜3列5段目に赤を横置きし、緑を挟み込むクッションを作ります。',
+          '4手目: 1列目に緑→黄を縦置き。緑の上に座布団落としの黄を挟みます。',
+          '5手目: 2列目に赤→緑を縦置き（緑は斜めなので暴発しません）。',
+          '6手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！9連鎖が確定します。',
+          '7手目以降: 3列6段・4列5段の赤(R)から上か右へ伸ばして11連鎖以上に！'
+        ]
       },
       {
         id: 'q3',
-        tab: '③L字+縦3',
-        title: '③ L字＋紫縦3 → 11連鎖へ',
+        tab: '③青ゾロ縦3',
+        title: '③ 青ゾロ対処・2列目縦3（雪崩共存）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
-        fixedTsumos: [['Y','B'], ['Y','Y'], ['P','P'], ['P','Y']],
-        hints: [[1,4,'Y'],[1,5,'B'],[2,4,'Y'],[2,5,'Y'],[3,4,'P'],[3,5,'P'],[3,6,'P'],[3,7,'Y']]
+        fixedTsumos: [['Y','Y'], ['B','B'], ['Y','B'], ['B','Y']],
+        hints: [
+          [1,4,'Y'],[1,5,'Y'],[2,4,'B'],[2,5,'B'],
+          [1,6,'Y'],[1,7,'B'],[2,6,'B'],[2,7,'Y']
+        ],
+        hintSummary: '発火色と同じ青ゾロが来たとき、2列3段の赤(R)を絶縁シートにして2列目に青縦3を作る型です。',
+        conflictNotes: {
+          1: '⚠️ 色被り注意: 1列4段に青(B)を置くと下のGTR青が即暴発、5列5段に置くと右下の青雪崩が即暴発します！'
+        },
+        ngGuides: {
+          1: [[5,5,'×B']]
+        },
+        stepTips: [
+          '1手目: 1列目に黄ゾロを縦置き。1列目を縦に高く使う準備です。',
+          '2手目【要】: 青ゾロを2列4〜5段に縦置き！下の赤が壁になるため安全です。',
+          '3手目: 1列目に黄→青を縦置き。GTR発火用の青を7段目まで温存します。',
+          '4手目: 2列目に青→黄を縦置き。青縦3→黄4連結→GTRまで繋がります。',
+          '5手目以降: 空いている3列目(3列4〜6段)に青を落とす形を右側から繋ぎましょう！'
+        ]
       },
       {
         id: 'q4',
@@ -512,7 +624,81 @@
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
         fixedTsumos: [],
-        hints: []
+        hints: [],
+        hintSummary: '完全ランダム15手の実戦モードです。①②③⑤⑥で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '【判断の軸】色被りが出たら「1列目上の5連結化」か「4〜5列目の蓋化」で逃がすのが鉄則です。'
+        ]
+      },
+      {
+        id: 'q5',
+        tab: '⑤被り回収A',
+        isRecovery: true,
+        title: '⑤【リカバリー】緑L＋青雪崩の同時被り',
+        goalChains: 11,
+        initial: [
+          ...FULL_GTR_NADARE_BASE,
+          [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'B'],
+          [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y']
+        ],
+        fixedTsumos: [['B','G'], ['R','G'], ['R','R'], ['Y','R']],
+        hints: [
+          [1,6,'B'],[1,7,'G'],
+          [4,5,'R'],[4,6,'G'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R']
+        ],
+        hintSummary: '緑Lと青雪崩が完成した直後に「青・緑」が同時被りしたピンチからのリカバリーです。',
+        conflictNotes: {
+          0: '⚠️ 二重被り発生: 緑(G)は1列6段・2列7段・4列5段で緑Lが即暴発！青(B)は5列5段で青雪崩が即暴発します！',
+          1: '⚠️ 緑被り継続: 4列5段に緑(G)を下にして置くと緑Lが暴発します。必ず赤(R)を下にして絶縁してください。'
+        },
+        ngGuides: {
+          0: [[1,6,'×G'],[2,7,'×G'],[4,5,'×G'],[5,5,'×B']],
+          1: [[4,5,'×G']]
+        },
+        stepTips: [
+          '1手目【リカバリー】: 1列5段の青の上は2連結になるだけで暴発しません！1列目に青(下)→緑(上)と縦置きして逃がし、GTR青を5連結ボーナスに昇華させます。',
+          '2手目: 4列目に赤(下)→緑(上)を縦置き。赤をクッションにして緑Lへの繋ぎ(9連鎖目)を作ります。',
+          '3手目: 5列目に赤ゾロを縦置き！赤3連結を作りつつ、下の青雪崩(5,4)への完璧な蓋になります。',
+          '4手目【仕上げ】: 5列目に黄(下)→赤(上)を縦置き！黄を消せば上の赤が落ちて10連鎖確定です。',
+          '5手目以降: 5列7段の黄(Y)を右か上から消すように残り11手で＋1〜2連鎖足せば11〜12連鎖が完成します！'
+        ]
+      },
+      {
+        id: 'q6',
+        tab: '⑥被り回収B',
+        isRecovery: true,
+        title: '⑥【リカバリー】1列目高め中の黄ゾロ被り',
+        goalChains: 11,
+        initial: [
+          ...FULL_GTR_NADARE_BASE,
+          [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'G'],
+          [2,5,'R'],[3,5,'R']
+        ],
+        fixedTsumos: [['Y','Y'], ['G','Y'], ['R','G'], ['B','G']],
+        hints: [
+          [4,5,'Y'],[5,5,'Y'],
+          [1,6,'G'],[1,7,'Y'],
+          [2,6,'R'],[2,7,'G'],
+          [1,8,'B'],[2,8,'G']
+        ],
+        hintSummary: '1列目高め多重の途中で座布団と同じ「黄ゾロ」が被ったピンチを、右側への逃がしでチャンスに変えるリカバリーです。',
+        conflictNotes: {
+          0: '⚠️ 座布団色(Y)被り: 黄ゾロを1列目(1,6-1,7)に置くと緑を挟めなくなり、2〜3列目(2,6-3,6)に置くと赤(R)に蓋をして詰まります！'
+        },
+        ngGuides: {
+          0: [[1,6,'×詰'],[2,6,'×蓋'],[3,6,'×蓋']]
+        },
+        stepTips: [
+          '1手目【リカバリー】: 黄ゾロは左上で使わず「4列5段・5列5段」に横置き！下の青雪崩への暴発を防ぐ蓋になりつつ、10連鎖目の床が1手で完成します。',
+          '2手目: 左上が綺麗なまま残ったので、予定通り1列目に緑(下)→黄(上)を縦置きして挟み込みます。',
+          '3手目: 2列目に赤(下)→緑(上)を縦置きし、赤3連結と緑の受けを作ります。',
+          '4手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！これで9連鎖確定＋右下に黄の床が残ります。',
+          '5手目以降: 4列6段に赤(R)を置いてから、逃がした4〜5列の黄(Y)を消せばそのまま10連鎖に繋がり、11連鎖以上が目前です！'
+        ]
       }
     ];
 
@@ -530,15 +716,14 @@
     let activeX = 2;
     let activeRot = 0;
     let history = [];
-    let showHint = false;
+    let showHint = true; // 初回から思考ガイドが分かるようにONスタート
     let isSimulating = false;
     let isBusted = false;
     let currentChain = 0;
     let poppingSet = new Set();
 
-    // 発火テストモード用状態
     let isFireMode = false;
-    let fireColor = 'Y';
+    let fireColor = 'R';
     let preFireSnapshot = null;
 
     const $ = (id) => document.getElementById(id);
@@ -589,7 +774,7 @@
       preFireSnapshot = null;
       currentChain = 0;
       poppingSet.clear();
-      setStatus('右側完成済み(6連鎖土台)。最大15手で11連鎖以上を組もう！', '');
+      setStatus(p.isRecovery ? '色被りリカバリー問題！ヒントでNG位置と思考を確認しよう' : '最大15手で11連鎖以上を組もう！（いつでも発火テスト可）', p.isRecovery ? 'warn' : '');
       renderTabs();
       render();
     }
@@ -677,7 +862,7 @@
       if (groups.length > 0) {
         isBusted = true;
         poppingSet = new Set(groups.flat().map(([r, c]) => `${r},${c}`));
-        setStatus('⚠️ 暴発しました！「1手戻す」で修正できます', 'err');
+        setStatus('⚠️ 色被りで暴発しました！「1手戻す」で修正できます', 'err');
       } else if (tsumoIdx >= tsumoQueue.length) {
         setStatus('15手完了！「発火テスト」で色と列を選んで確認しよう', 'ok');
       } else {
@@ -701,7 +886,7 @@
     }
 
     // =========================================================================
-    // 発火テストモード（任意の色・任意の列へ1個ずつ落として検証）
+    // 発火テストモード（任意の色・任意の列へ1個ずつ落とせる）
     // =========================================================================
     function toggleFireMode() {
       if (isSimulating || isBusted) return;
@@ -741,7 +926,6 @@
 
     async function dropFirePuyo(colIdx) {
       if (!isFireMode || isSimulating) return;
-      // 発火時は13段目（幽霊段）まで置けるようにする
       const r = getDropRow(grid, colIdx, INTERNAL_ROWS);
       if (r === -1) {
         setStatus(`${colIdx + 1}列目はこれ以上置けません`, 'err');
@@ -760,7 +944,6 @@
         return;
       }
 
-      // 連鎖スタート
       await sleep(220);
       while (true) {
         const matches = findMatches(grid);
@@ -788,7 +971,6 @@
       render();
     }
 
-    // 4連結探索（BFS：13段目は通常のぷよぷよルール同様、消去判定外にするためVISIBLE_ROWSまで探索）
     function findMatches(g) {
       const visited = Array.from({ length: VISIBLE_ROWS }, () => Array(COLS).fill(false));
       const matches = [];
@@ -842,7 +1024,7 @@
       wrap.innerHTML = '';
       PROBLEMS.forEach((p, i) => {
         const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (i === currentProbIdx ? ' active' : '');
+        btn.className = 'tab-btn' + (p.isRecovery ? ' recovery' : '') + (i === currentProbIdx ? ' active' : '');
         btn.textContent = p.tab;
         btn.onclick = () => loadProblem(i, false);
         wrap.appendChild(btn);
@@ -899,9 +1081,38 @@
       renderNextPair('next1', tsumoQueue[tsumoIdx]);
       renderNextPair('next2', tsumoQueue[tsumoIdx + 1]);
 
+      // ヒントON時のワンポイント＆色被り警告を更新
+      const hintBox = $('hintBox');
+      const conflictEl = $('hintConflict');
+      if (showHint && !isFireMode) {
+        hintBox.className = 'hint-box show';
+        $('hintSummary').textContent = p.hintSummary;
+
+        const conflictText = p.conflictNotes && p.conflictNotes[tsumoIdx];
+        if (conflictText) {
+          conflictEl.textContent = conflictText;
+          conflictEl.className = 'hint-conflict show';
+        } else {
+          conflictEl.className = 'hint-conflict';
+        }
+
+        const tipIndex = Math.min(tsumoIdx, p.stepTips.length - 1);
+        $('hintStepTip').textContent = p.stepTips[tipIndex] || '';
+      } else {
+        hintBox.className = 'hint-box';
+      }
+
       const ghosts = getGhostCells();
       const ghostMap = new Map(ghosts.map(g => [`${g.r},${g.c}`, g]));
       const hintMap = new Map(p.hints.map(([c, r, color]) => [`${r-1},${c-1}`, color]));
+
+      // 現在手数のNG座標マップ
+      const ngMap = new Map();
+      if (showHint && !isFireMode && p.ngGuides && p.ngGuides[tsumoIdx]) {
+        p.ngGuides[tsumoIdx].forEach(([c, r, label]) => {
+          ngMap.set(`${r-1},${c-1}`, label);
+        });
+      }
 
       const boardWrap = $('boardWrap');
       boardWrap.className = 'board-wrap' + (isFireMode ? ' fire-mode' : '');
@@ -915,16 +1126,24 @@
           cell.className = 'cell';
           const key = `${r},${c}`;
 
-          // 発火モード中は盤面のどのセルをタップしてもその列に落とせる
           if (isFireMode) {
             cell.onclick = () => dropFirePuyo(c);
           }
 
+          // ヒントお手本（点線枠）
           if (showHint && !isFireMode && hintMap.has(key) && !grid[r][c]) {
             const h = document.createElement('div');
             h.className = `puyo hint ${hintMap.get(key)}`;
             h.textContent = hintMap.get(key);
             cell.appendChild(h);
+          }
+
+          // NG座標（赤い×ガイド）
+          if (ngMap.has(key) && !grid[r][c]) {
+            const ng = document.createElement('div');
+            ng.className = 'ng-mark';
+            ng.textContent = ngMap.get(key);
+            cell.appendChild(ng);
           }
 
           if (grid[r][c]) {
@@ -944,7 +1163,6 @@
         }
       }
 
-      // ボタン表示切替
       $('normalControls').style.display = isFireMode ? 'none' : 'grid';
       $('firePanel').className = 'fire-panel' + (isFireMode ? ' show' : '');
       $('btnFireMode').textContent = isFireMode ? '発火終了' : '発火テスト';
@@ -959,7 +1177,7 @@
       $('btnUndo').disabled = isSimulating || isFireMode || history.length === 0;
       $('btnHint').textContent = showHint ? 'ヒント: ON' : 'ヒント: OFF';
       $('btnHint').className = 'sub-btn' + (showHint ? ' active' : '');
-      $('btnHint').disabled = isFireMode || p.hints.length === 0;
+      $('btnHint').disabled = isFireMode;
       $('btnReshuffle').disabled = isSimulating;
 
       if (isFireMode) renderFireControls();
@@ -974,11 +1192,10 @@
     $('btnUndo').onclick = undo;
     $('btnFireMode').onclick = toggleFireMode;
     $('btnRestoreFire').onclick = restoreBeforeFire;
-    $('btnReset').onclick = () => loadProblem(currentProbIdx, true); // 同じ配牌でやり直す
-    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false); // 新しい配牌でやり直す
+    $('btnReset').onclick = () => loadProblem(currentProbIdx, true);
+    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false);
     $('btnHint').onclick = () => { showHint = !showHint; render(); };
 
-    // PCキーボード操作にも対応
     window.addEventListener('keydown', (e) => {
       if (isFireMode) return;
       if (e.key === 'ArrowLeft') moveX(-1);
