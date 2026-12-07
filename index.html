@@ -43,10 +43,10 @@
       gap: 5px;
     }
 
-    /* 問題切替タブ（3列×2段） */
+    /* 問題切替タブ（4列×2段） */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
     }
     .tab-btn {
@@ -55,7 +55,7 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 5px 2px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -69,6 +69,13 @@
     }
     .tab-btn.recovery.active {
       background: #f59e0b;
+      color: #0f172a;
+    }
+    .tab-btn.preplace {
+      border-color: #10b981;
+    }
+    .tab-btn.preplace.active {
+      background: #10b981;
       color: #0f172a;
     }
 
@@ -96,7 +103,7 @@
     .status-msg.err { color: var(--danger); }
     .status-msg.warn { color: #facc15; }
 
-    /* ヒントON時のワンポイント＆色被り解説ボックス */
+    /* ヒントON時の思考ガイドボックス */
     .hint-box {
       display: none;
       background: #172554;
@@ -332,7 +339,7 @@
       align-items: center;
       justify-content: center;
       color: #fca5a5;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       pointer-events: none;
     }
@@ -462,7 +469,7 @@
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <!-- ヒントON時のみ表示されるワンポイント＆色被り解説 -->
+    <!-- ヒントON時のみ表示される思考ガイド -->
     <div class="hint-box" id="hintBox">
       <div class="hint-box-title">💡 思考ガイド（なぜそう置くのか）</div>
       <div id="hintSummary"></div>
@@ -496,7 +503,7 @@
           <button class="sub-btn fire" id="btnFireMode">発火テスト</button>
           <button class="sub-btn restore" id="btnRestoreFire" style="display:none;">発火前に戻す</button>
           <button class="sub-btn" id="btnUndo">1手戻す</button>
-          <button class="sub-btn" id="btnHint">ヒント: OFF</button>
+          <button class="sub-btn" id="btnHint">ヒント: ON</button>
           <button class="sub-btn" id="btnReshuffle">配牌変更</button>
           <button class="sub-btn" id="btnReset">リセット</button>
         </div>
@@ -525,8 +532,7 @@
   <script>
     // =========================================================================
     // 【教材データ定義】
-    // ngGuides: 手数(0始まり)ごとのNG座標配列 [[列, 段, 表示文字], ...]
-    // conflictNotes: 手数(0始まり)ごとの「どの色が被っているか」の警告文
+    // category: 'base'(青) | 'recovery'(黄) | 'preplace'(緑)
     // =========================================================================
     const TOTAL_MOVES = 15;
     const RANDOM_COLORS = ['R', 'G', 'B', 'Y'];
@@ -542,10 +548,19 @@
       [4,4,'B'],[5,4,'B'],[6,5,'B'],[6,6,'B']
     ];
 
+    // 9連鎖目（赤R）待ちの状態（座布団＋緑L＋4列R-G完了）
+    const RED_WAIT_BASE = [
+      ...FULL_GTR_NADARE_BASE,
+      [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'B'],
+      [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y'],
+      [4,5,'R'],[4,6,'G']
+    ];
+
     const PROBLEMS = [
       {
         id: 'q1',
-        tab: '①座布団+右へ',
+        tab: '①座布団+右',
+        category: 'base',
         title: '① 座布団＋4列R-G縦置き（右へ伸ばす）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
@@ -569,6 +584,7 @@
       {
         id: 'q2',
         tab: '②1列目高め',
+        category: 'base',
         title: '② 1列目高め（8段縦積み・挟み込み）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
@@ -594,6 +610,7 @@
       {
         id: 'q3',
         tab: '③青ゾロ縦3',
+        category: 'base',
         title: '③ 青ゾロ対処・2列目縦3（雪崩共存）',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
@@ -604,7 +621,7 @@
         ],
         hintSummary: '発火色と同じ青ゾロが来たとき、2列3段の赤(R)を絶縁シートにして2列目に青縦3を作る型です。',
         conflictNotes: {
-          1: '⚠️ 色被り注意: 1列4段に青(B)を置くと下のGTR青が即暴発、5列5段に置くと右下の青雪崩が即暴発します！'
+          1: '⚠️ 色被り注意: 5列5段に青(B)を置くと右下の青雪崩が即暴発します！'
         },
         ngGuides: {
           1: [[5,5,'×B']]
@@ -619,23 +636,24 @@
       },
       {
         id: 'q4',
-        tab: '④フリー15手',
+        tab: '④フリー15',
+        category: 'base',
         title: '④ 右側完成・自由15手チャレンジ',
         goalChains: 11,
         initial: FULL_GTR_NADARE_BASE,
         fixedTsumos: [],
         hints: [],
-        hintSummary: '完全ランダム15手の実戦モードです。①②③⑤⑥で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
+        hintSummary: '完全ランダム15手の実戦モードです。①〜③・⑤〜⑧で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
         conflictNotes: {},
         ngGuides: {},
         stepTips: [
-          '【判断の軸】色被りが出たら「1列目上の5連結化」か「4〜5列目の蓋化」で逃がすのが鉄則です。'
+          '【判断の軸】欲しい色が来ないときは「入口(5列5段等)を塞がず、1つ先の先置きか1列目逃がし」を徹底しましょう。'
         ]
       },
       {
         id: 'q5',
-        tab: '⑤被り回収A',
-        isRecovery: true,
+        tab: '⑤被りA',
+        category: 'recovery',
         title: '⑤【リカバリー】緑L＋青雪崩の同時被り',
         goalChains: 11,
         initial: [
@@ -652,25 +670,25 @@
         ],
         hintSummary: '緑Lと青雪崩が完成した直後に「青・緑」が同時被りしたピンチからのリカバリーです。',
         conflictNotes: {
-          0: '⚠️ 二重被り発生: 緑(G)は1列6段・2列7段・4列5段で緑Lが即暴発！青(B)は5列5段で青雪崩が即暴発します！',
-          1: '⚠️ 緑被り継続: 4列5段に緑(G)を下にして置くと緑Lが暴発します。必ず赤(R)を下にして絶縁してください。'
+          0: '⚠️ 二重被り発生: 緑(G)は1列6段・2列7段・4列5段で即暴発！青(B)は5列5段で青雪崩が即暴発します！',
+          1: '⚠️ 緑被り継続: 4列5段に緑(G)を下にして置くと暴発します。必ず赤(R)を下にして絶縁してください。'
         },
         ngGuides: {
           0: [[1,6,'×G'],[2,7,'×G'],[4,5,'×G'],[5,5,'×B']],
           1: [[4,5,'×G']]
         },
         stepTips: [
-          '1手目【リカバリー】: 1列5段の青の上は2連結になるだけで暴発しません！1列目に青(下)→緑(上)と縦置きして逃がし、GTR青を5連結ボーナスに昇華させます。',
-          '2手目: 4列目に赤(下)→緑(上)を縦置き。赤をクッションにして緑Lへの繋ぎ(9連鎖目)を作ります。',
-          '3手目: 5列目に赤ゾロを縦置き！赤3連結を作りつつ、下の青雪崩(5,4)への完璧な蓋になります。',
-          '4手目【仕上げ】: 5列目に黄(下)→赤(上)を縦置き！黄を消せば上の赤が落ちて10連鎖確定です。',
-          '5手目以降: 5列7段の黄(Y)を右か上から消すように残り11手で＋1〜2連鎖足せば11〜12連鎖が完成します！'
+          '1手目【リカバリー】: 1列5段の青の上は2連結になるだけで暴発しません！1列目に青(下)→緑(上)で逃がし5連結ボーナスにします。',
+          '2手目: 4列目に赤(下)→緑(上)を縦置き。9連鎖目の入口を作ります。',
+          '3手目: 5列目に赤ゾロを縦置き！赤3連結を作りつつ青雪崩への蓋になります。',
+          '4手目【仕上げ】: 5列目に黄(下)→赤(上)を縦置き！黄を消せば10連鎖確定です。',
+          '5手目以降: 5列7段の黄(Y)から＋1〜2連鎖伸ばして11〜12連鎖を完成させましょう！'
         ]
       },
       {
         id: 'q6',
-        tab: '⑥被り回収B',
-        isRecovery: true,
+        tab: '⑥被りB',
+        category: 'recovery',
         title: '⑥【リカバリー】1列目高め中の黄ゾロ被り',
         goalChains: 11,
         initial: [
@@ -687,17 +705,75 @@
         ],
         hintSummary: '1列目高め多重の途中で座布団と同じ「黄ゾロ」が被ったピンチを、右側への逃がしでチャンスに変えるリカバリーです。',
         conflictNotes: {
-          0: '⚠️ 座布団色(Y)被り: 黄ゾロを1列目(1,6-1,7)に置くと緑を挟めなくなり、2〜3列目(2,6-3,6)に置くと赤(R)に蓋をして詰まります！'
+          0: '⚠️ 座布団色(Y)被り: 1〜3列目に黄ゾロを置くと、緑の挟み込みや赤の繋ぎ口が塞がって詰まります！'
         },
         ngGuides: {
           0: [[1,6,'×詰'],[2,6,'×蓋'],[3,6,'×蓋']]
         },
         stepTips: [
-          '1手目【リカバリー】: 黄ゾロは左上で使わず「4列5段・5列5段」に横置き！下の青雪崩への暴発を防ぐ蓋になりつつ、10連鎖目の床が1手で完成します。',
-          '2手目: 左上が綺麗なまま残ったので、予定通り1列目に緑(下)→黄(上)を縦置きして挟み込みます。',
+          '1手目【リカバリー】: 黄ゾロは「4列5段・5列5段」に横置き！下の青雪崩への蓋と10連鎖目の床を1手で同時に作ります。',
+          '2手目: 左上が綺麗なまま残ったので、1列目に緑(下)→黄(上)を縦置きします。',
           '3手目: 2列目に赤(下)→緑(上)を縦置きし、赤3連結と緑の受けを作ります。',
-          '4手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！これで9連鎖確定＋右下に黄の床が残ります。',
-          '5手目以降: 4列6段に赤(R)を置いてから、逃がした4〜5列の黄(Y)を消せばそのまま10連鎖に繋がり、11連鎖以上が目前です！'
+          '4手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！9連鎖確定＋右下に黄の床が残ります。',
+          '5手目以降: 4列6段に赤(R)を置いてから、逃がした4〜5列の黄(Y)を消せば10連鎖以上に繋がります！'
+        ]
+      },
+      {
+        id: 'q7',
+        tab: '⑦先置き',
+        category: 'preplace',
+        title: '⑦【先置き】赤がない→6列目に10連鎖目を予約',
+        goalChains: 11,
+        initial: RED_WAIT_BASE,
+        fixedTsumos: [['Y','B'], ['R','R'], ['Y','R'], ['Y','B']],
+        hints: [
+          [6,7,'Y'],[6,8,'B'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R'],
+          [3,7,'B'],[4,7,'Y']
+        ],
+        hintSummary: '今欲しい赤(R)がNEXTに無く、NEXT2に見えている局面。「5列5段を空けつつ、6列目に10連鎖目の黄(Y)を先置きする」概念を学びます。',
+        conflictNotes: {
+          0: '⚠️ 入口厳守: 5列5段にYを置くと赤が生き埋め、Bを置くと青雪崩が即暴発します！NEXT2の赤ゾロのために5列5段を必ず空けてください。'
+        },
+        ngGuides: {
+          0: [[5,5,'×厳禁']]
+        },
+        stepTips: [
+          '1手目【先置き】: 6列目に黄(下)→青(上)を縦置き！下の青に黄で蓋をしつつ「10連鎖目の黄」と「11連鎖目の青」を先に予約します。',
+          '2手目【回収】: 空けておいた5列5〜6段に待望の赤ゾロを縦置き！赤3連結（9連鎖目）が一瞬で完成します。',
+          '3手目【連結】: 5列目に黄(下)→赤(上)を縦置き！先置きした6列7段の黄と合体し、さらに赤落としのRも乗ります。',
+          '4手目【10連鎖確定】: 左回転して「3列7段に青・4列7段に黄」と横置き！黄3連結が完成し、4列目に黄を落とせば10連鎖確定です。',
+          '5手目以降: 4列7段の黄の上に青(B)を乗せて3列7段・6列8段の青と繋げば、そのまま11〜12連鎖に到達します！'
+        ]
+      },
+      {
+        id: 'q8',
+        tab: '⑧端逃がし',
+        category: 'preplace',
+        title: '⑧【逃がし】右側を汚さず1列目に吸収して待つ',
+        goalChains: 11,
+        initial: RED_WAIT_BASE,
+        fixedTsumos: [['B','Y'], ['R','R'], ['Y','R'], ['Y','Y']],
+        hints: [
+          [1,6,'B'],[1,7,'Y'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R'],
+          [6,7,'Y'],[6,8,'Y']
+        ],
+        hintSummary: '⑦と同じ盤面で「6列目を高くしたくない・先置きしにくい」ときの別解。暴発しない1列目（青の上）へ逃がして右側を温存します。',
+        conflictNotes: {
+          0: '⚠️ 入口厳守: 5列5段は絶対NG。6列目に青(B)を下にして置いても青雪崩と合体します。安全な「1列5段の青の上」を使いましょう。'
+        },
+        ngGuides: {
+          0: [[5,5,'×厳禁'],[6,7,'×B']]
+        },
+        stepTips: [
+          '1手目【ボーナス逃がし】: 1列目に青(下)→黄(上)を縦置き！1列5段の青の上は2連結になるだけで暴発せず、GTR発火時に5連結ボーナスになります。',
+          '2手目【回収】: 右側が綺麗なままなので、5列5〜6段に赤ゾロをそのまま縦置きします。',
+          '3手目: 5列目に黄(下)→赤(上)を縦置きし、赤落としのRを乗せます。',
+          '4手目【10連鎖確定】: 6列目に黄ゾロを縦置き！黄L字が完成し、6列目に黄を落とせば10連鎖確定（1列目の青も5連結で綺麗に消えます）。',
+          '5手目以降: 6列目の黄L字の上から、残り11手で＋1〜2連鎖伸ばして11連鎖以上を完成させましょう！'
         ]
       }
     ];
@@ -709,21 +785,21 @@
     const VISIBLE_ROWS = 12;
     const INTERNAL_ROWS = 13;
 
-    let currentProbIdx = 0;
+    let currentProbIdx = 6; // 初回は新設の「⑦先置き」からスタート
     let grid = [];
     let tsumoQueue = [];
     let tsumoIdx = 0;
     let activeX = 2;
     let activeRot = 0;
     let history = [];
-    let showHint = true; // 初回から思考ガイドが分かるようにONスタート
+    let showHint = true;
     let isSimulating = false;
     let isBusted = false;
     let currentChain = 0;
     let poppingSet = new Set();
 
     let isFireMode = false;
-    let fireColor = 'R';
+    let fireColor = 'Y';
     let preFireSnapshot = null;
 
     const $ = (id) => document.getElementById(id);
@@ -774,7 +850,14 @@
       preFireSnapshot = null;
       currentChain = 0;
       poppingSet.clear();
-      setStatus(p.isRecovery ? '色被りリカバリー問題！ヒントでNG位置と思考を確認しよう' : '最大15手で11連鎖以上を組もう！（いつでも発火テスト可）', p.isRecovery ? 'warn' : '');
+
+      if (p.category === 'preplace') {
+        setStatus('先置き・逃がし練習！NEXT2を見ながら1手目を決めてみよう', 'ok');
+      } else if (p.category === 'recovery') {
+        setStatus('色被りリカバリー問題！赤い×を避けて対処しよう', 'warn');
+      } else {
+        setStatus('最大15手で11連鎖以上を組もう！（いつでも発火テスト可）', '');
+      }
       renderTabs();
       render();
     }
@@ -862,7 +945,7 @@
       if (groups.length > 0) {
         isBusted = true;
         poppingSet = new Set(groups.flat().map(([r, c]) => `${r},${c}`));
-        setStatus('⚠️ 色被りで暴発しました！「1手戻す」で修正できます', 'err');
+        setStatus('⚠️ 暴発しました！「1手戻す」で修正できます', 'err');
       } else if (tsumoIdx >= tsumoQueue.length) {
         setStatus('15手完了！「発火テスト」で色と列を選んで確認しよう', 'ok');
       } else {
@@ -886,7 +969,7 @@
     }
 
     // =========================================================================
-    // 発火テストモード（任意の色・任意の列へ1個ずつ落とせる）
+    // 発火テストモード
     // =========================================================================
     function toggleFireMode() {
       if (isSimulating || isBusted) return;
@@ -1024,7 +1107,8 @@
       wrap.innerHTML = '';
       PROBLEMS.forEach((p, i) => {
         const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (p.isRecovery ? ' recovery' : '') + (i === currentProbIdx ? ' active' : '');
+        const catClass = p.category !== 'base' ? ` ${p.category}` : '';
+        btn.className = 'tab-btn' + catClass + (i === currentProbIdx ? ' active' : '');
         btn.textContent = p.tab;
         btn.onclick = () => loadProblem(i, false);
         wrap.appendChild(btn);
@@ -1081,7 +1165,6 @@
       renderNextPair('next1', tsumoQueue[tsumoIdx]);
       renderNextPair('next2', tsumoQueue[tsumoIdx + 1]);
 
-      // ヒントON時のワンポイント＆色被り警告を更新
       const hintBox = $('hintBox');
       const conflictEl = $('hintConflict');
       if (showHint && !isFireMode) {
@@ -1106,7 +1189,6 @@
       const ghostMap = new Map(ghosts.map(g => [`${g.r},${g.c}`, g]));
       const hintMap = new Map(p.hints.map(([c, r, color]) => [`${r-1},${c-1}`, color]));
 
-      // 現在手数のNG座標マップ
       const ngMap = new Map();
       if (showHint && !isFireMode && p.ngGuides && p.ngGuides[tsumoIdx]) {
         p.ngGuides[tsumoIdx].forEach(([c, r, label]) => {
@@ -1130,7 +1212,6 @@
             cell.onclick = () => dropFirePuyo(c);
           }
 
-          // ヒントお手本（点線枠）
           if (showHint && !isFireMode && hintMap.has(key) && !grid[r][c]) {
             const h = document.createElement('div');
             h.className = `puyo hint ${hintMap.get(key)}`;
@@ -1138,7 +1219,6 @@
             cell.appendChild(h);
           }
 
-          // NG座標（赤い×ガイド）
           if (ngMap.has(key) && !grid[r][c]) {
             const ng = document.createElement('div');
             ng.className = 'ng-mark';
@@ -1183,7 +1263,6 @@
       if (isFireMode) renderFireControls();
     }
 
-    // イベント登録
     $('btnLeft').onclick = () => moveX(-1);
     $('btnRight').onclick = () => moveX(1);
     $('btnRotL').onclick = () => rotate(-1);
@@ -1206,7 +1285,7 @@
       else if (e.key === 'Backspace') undo();
     });
 
-    loadProblem(0, false);
+    loadProblem(6, false);
   </script>
 </body>
 </html>
