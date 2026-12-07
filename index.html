@@ -15,7 +15,7 @@
       --danger: #ef4444;
       --success: #22c55e;
       --warn: #f59e0b;
-      --cell-size: min(9.2vw, 35px);
+      --cell-size: min(9.1vw, 34px);
     }
 
     * {
@@ -43,10 +43,10 @@
       gap: 5px;
     }
 
-    /* 問題切替タブ（4列×2段） */
+    /* 問題切替タブ（3列×3段） */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
     }
     .tab-btn {
@@ -103,7 +103,7 @@
     .status-msg.err { color: var(--danger); }
     .status-msg.warn { color: #facc15; }
 
-    /* ヒントON時の思考ガイドボックス */
+    /* 思考ガイド・お手本解説ボックス */
     .hint-box {
       display: none;
       background: #172554;
@@ -117,16 +117,23 @@
     .hint-box.show {
       display: block;
     }
+    .hint-box.demo-style {
+      background: #064e3b;
+      border-color: #10b981;
+    }
     .hint-box-title {
       font-weight: 800;
       color: #7dd3fc;
       margin-bottom: 2px;
     }
+    .hint-box.demo-style .hint-box-title {
+      color: #6ee7b7;
+    }
     .hint-conflict {
       display: none;
       margin-top: 4px;
       padding: 4px 6px;
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(239, 68, 68, 0.22);
       border-left: 3px solid #ef4444;
       border-radius: 4px;
       color: #fecaca;
@@ -138,12 +145,12 @@
     .hint-step-tip {
       margin-top: 4px;
       padding-top: 4px;
-      border-top: 1px dashed rgba(125, 211, 252, 0.35);
+      border-top: 1px dashed rgba(255, 255, 255, 0.28);
       color: #fef08a;
       font-weight: 700;
     }
 
-    /* メイン領域：左に12段盤面、右上にNEXT＆メニュー */
+    /* メイン領域 */
     .stage {
       display: flex;
       justify-content: center;
@@ -161,6 +168,10 @@
     .board-wrap.fire-mode {
       border-color: #f97316;
       box-shadow: 0 0 12px rgba(249, 115, 22, 0.35);
+    }
+    .board-wrap.demo-mode {
+      border-color: #10b981;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
     }
 
     .board {
@@ -183,9 +194,6 @@
     .board-wrap.fire-mode .cell {
       cursor: pointer;
     }
-    .board-wrap.fire-mode .cell:hover {
-      background: #1e293b;
-    }
 
     .col-nums {
       display: grid;
@@ -202,7 +210,7 @@
       width: 96px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .next-box {
@@ -230,13 +238,13 @@
       background: #0f172a;
       border-radius: 7px;
       width: 44px;
-      min-height: 54px;
+      min-height: 52px;
       justify-content: center;
     }
     .next-pair.small {
       transform: scale(0.8);
       opacity: 0.85;
-      min-height: 46px;
+      min-height: 44px;
     }
 
     .chain-box {
@@ -247,7 +255,7 @@
       text-align: center;
     }
     .chain-num {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.1;
@@ -260,7 +268,7 @@
     .sub-btns {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .sub-btn {
       background: var(--panel);
@@ -268,9 +276,15 @@
       border: 1px solid var(--border);
       border-radius: 7px;
       padding: 6px 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .sub-btn.demo {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border: none;
+      color: #fff;
+      padding: 7px 4px;
     }
     .sub-btn.active {
       background: #0369a1;
@@ -280,8 +294,7 @@
       background: linear-gradient(135deg, #f97316, #ef4444);
       border: none;
       color: #fff;
-      padding: 8px 4px;
-      font-size: 11px;
+      padding: 7px 4px;
     }
     .sub-btn.restore {
       background: #0284c7;
@@ -315,7 +328,7 @@
     .puyo.P { background: #a855f7; }
 
     .puyo.ghost {
-      opacity: 0.42;
+      opacity: 0.45;
       border: 2px dashed #fff;
       box-shadow: none;
     }
@@ -328,6 +341,10 @@
       box-shadow: none;
       pointer-events: none;
       font-size: 10px;
+    }
+    .puyo.just-placed {
+      outline: 2.5px solid #fde047;
+      box-shadow: 0 0 8px rgba(253, 224, 71, 0.8);
     }
     .ng-mark {
       position: absolute;
@@ -349,8 +366,8 @@
       outline: 2px solid #fff;
     }
     .puyo.mini {
-      width: 23px;
-      height: 23px;
+      width: 22px;
+      height: 22px;
       font-size: 10px;
     }
     .puyo.pivot-mark {
@@ -384,6 +401,39 @@
     }
     .ctrl-btn:disabled {
       opacity: 0.35;
+    }
+
+    /* お手本再生専用コントロール */
+    .demo-panel {
+      display: none;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 6px;
+      background: #064e3b;
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 7px;
+    }
+    .demo-panel.show {
+      display: grid;
+    }
+    .demo-btn {
+      background: #047857;
+      color: #fff;
+      border: 1px solid #34d399;
+      border-radius: 8px;
+      padding: 11px 4px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .demo-btn.next-step {
+      background: #10b981;
+      color: #022c22;
+      border: none;
+      font-size: 13px;
+    }
+    .demo-btn:disabled {
+      opacity: 0.4;
     }
 
     /* 発火テスト専用パネル */
@@ -449,9 +499,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .col-drop-btn:active {
-      transform: scale(0.95);
-    }
     .col-drop-btn:disabled {
       opacity: 0.4;
     }
@@ -469,9 +516,9 @@
       <div id="statusMsg" class="status-msg"></div>
     </div>
 
-    <!-- ヒントON時のみ表示される思考ガイド -->
+    <!-- 思考ガイド / お手本実況ボックス -->
     <div class="hint-box" id="hintBox">
-      <div class="hint-box-title">💡 思考ガイド（なぜそう置くのか）</div>
+      <div class="hint-box-title" id="hintBoxTitle">💡 思考ガイド（なぜそう置くのか）</div>
       <div id="hintSummary"></div>
       <div class="hint-conflict" id="hintConflict"></div>
       <div class="hint-step-tip" id="hintStepTip"></div>
@@ -500,6 +547,7 @@
         </div>
 
         <div class="sub-btns">
+          <button class="sub-btn demo" id="btnDemoMode">▶️ お手本再生</button>
           <button class="sub-btn fire" id="btnFireMode">発火テスト</button>
           <button class="sub-btn restore" id="btnRestoreFire" style="display:none;">発火前に戻す</button>
           <button class="sub-btn" id="btnUndo">1手戻す</button>
@@ -519,6 +567,13 @@
       <button class="ctrl-btn" id="btnRight">→</button>
     </div>
 
+    <!-- お手本ステップ再生コントロール -->
+    <div class="demo-panel" id="demoPanel">
+      <button class="demo-btn" id="btnDemoPrev">◀ 1手戻る</button>
+      <button class="demo-btn next-step" id="btnDemoNext">▶ 次のお手本</button>
+      <button class="demo-btn" id="btnDemoTakeover">自分で続く</button>
+    </div>
+
     <!-- 発火テスト専用コントロール -->
     <div class="fire-panel" id="firePanel">
       <div class="fire-row">
@@ -532,12 +587,12 @@
   <script>
     // =========================================================================
     // 【教材データ定義】
-    // category: 'base'(青) | 'recovery'(黄) | 'preplace'(緑)
+    // demoMoves: お手本再生用の手順配列 [{ x: 0〜5(軸列), rot: 0〜3(0上,1右,2下,3左) }, ...]
+    // demoFire: お手本再生が最後まで終わったときに自動実演する発火テスト { col: 1〜6, color }
     // =========================================================================
     const TOTAL_MOVES = 15;
     const RANDOM_COLORS = ['R', 'G', 'B', 'Y'];
 
-    // 右側まで完成済みのフル土台（先折りGTR 5連鎖 ＋ 右下青雪崩 1連鎖 ＝ 6連鎖確定）
     const FULL_GTR_NADARE_BASE = [
       [1,1,'R'],[1,2,'B'],[1,3,'B'],
       [2,1,'R'],[2,2,'B'],[2,3,'R'],
@@ -548,7 +603,6 @@
       [4,4,'B'],[5,4,'B'],[6,5,'B'],[6,6,'B']
     ];
 
-    // 9連鎖目（赤R）待ちの状態（座布団＋緑L＋4列R-G完了）
     const RED_WAIT_BASE = [
       ...FULL_GTR_NADARE_BASE,
       [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'B'],
@@ -556,7 +610,59 @@
       [4,5,'R'],[4,6,'G']
     ];
 
+    // ⑨赤4連発の初期盤面（⑤被りAの4手目終了後）
+    const RED_QUAD_BASE = [
+      ...FULL_GTR_NADARE_BASE,
+      [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'B'],
+      [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y'],
+      [1,6,'B'],[1,7,'G'],
+      [4,5,'R'],[4,6,'G'],
+      [5,5,'R'],[5,6,'R'],
+      [5,7,'Y'],[5,8,'R']
+    ];
+
     const PROBLEMS = [
+      {
+        id: 'q9',
+        tab: '⑨赤4連発',
+        category: 'preplace',
+        title: '⑨【実践解説】赤4連続から12連鎖へ伸ばす',
+        goalChains: 12,
+        initial: RED_QUAD_BASE,
+        fixedTsumos: [['R','R'], ['R','R'], ['G','B'], ['Y','G'], ['Y','B']],
+        hints: [
+          [6,7,'R'],[6,8,'R'],
+          [3,7,'R'],[3,8,'R'],
+          [4,7,'G'],[5,9,'B'],
+          [6,9,'Y'],[6,10,'G'],
+          [4,8,'Y'],[4,9,'B']
+        ],
+        demoMoves: [
+          { x: 5, rot: 0 }, // 1手目: 6列目縦置き
+          { x: 2, rot: 0 }, // 2手目: 3列目縦置き
+          { x: 3, rot: 1 }, // 3手目: 4-5列横置き (G左・B右)
+          { x: 5, rot: 0 }, // 4手目: 6列目縦置き (Y下・G上)
+          { x: 3, rot: 0 }  // 5手目: 4列目縦置き (Y下・B上)
+        ],
+        demoFire: { col: 3, color: 'R' },
+        hintSummary: '同色が4連続（ゾロ2連発）で来たときの3ステップ思考：①孤立した1個にくっつけて3連結化 → ②1列空けて次の種を縦置き → ③別色で蓋と落としを作る。',
+        conflictNotes: {
+          0: '⚠️ 4列7段はNG: 下の赤はすでに予約済み。4列目に置くと同時消しになり連鎖が増えません！',
+          1: '⚠️ 4列7段はNG: 5列8段の赤と繋がり5連結で即暴発します！必ず1列空けた3列目に置いてください。'
+        },
+        ngGuides: {
+          0: [[4,7,'×無駄']],
+          1: [[4,7,'×暴発']]
+        },
+        stepTips: [
+          '【ステップ1】盤面一番上の孤立した「5列8段の赤」に注目！1個目の赤ゾロを6列目に縦置きしてくっつけ、新しい赤3連結（12連鎖目）を完成させます。',
+          '【ステップ2】2個目の赤ゾロは、作ったばかりの赤3連結の隣（4列目）に置くと暴発します。必ず「1列空けた3列目」に縦置きして次の種を作ります。',
+          '【ステップ3】G-Bを右回転して4〜5列に横置き！4列6段の緑を伸ばしつつ、5列8段の赤の上に青で蓋をします。',
+          '【ステップ4】6列目にY(下)→G(上)を縦置き！上の赤3連結が消えた瞬間にこの黄(6,9)が6列7段へ落ち、5列7段の黄と繋がります。',
+          '【ステップ5・仕上げ】4列目にY(下)→B(上)を縦置き！3列目の赤(R)を消せば「3列目R→6列目R→黄→赤→緑…」と12連鎖が綺麗に繋がります！',
+          '✅ お手本5手完了！「▶ 次のお手本」をもう一度押すと、3列目に赤(R)を落として12連鎖が繋がる様子を実演します。'
+        ]
+      },
       {
         id: 'q1',
         tab: '①座布団+右',
@@ -569,6 +675,14 @@
           [2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'B'],
           [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y'],[4,5,'R'],[4,6,'G']
         ],
+        demoMoves: [
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 2, rot: 0 },
+          { x: 3, rot: 0 }
+        ],
+        demoFire: { col: 5, color: 'R' },
         hintSummary: '1列目を5段で早めに確定させ、緑L字の右（4列5段）を繋ぎ口にして5〜6列目の上部へ折り返す型です。',
         conflictNotes: {},
         ngGuides: {},
@@ -594,6 +708,15 @@
           [2,5,'R'],[3,5,'R'],[1,6,'G'],[1,7,'Y'],
           [2,6,'R'],[2,7,'G'],[1,8,'B'],[2,8,'G']
         ],
+        demoMoves: [
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 1 }
+        ],
+        demoFire: { col: 4, color: 'R' },
         hintSummary: 'GTR発火用の青(B)を8段目まで温存し、1列目を縦に高く使って多重だけで9連鎖を確定させる型です。',
         conflictNotes: {},
         ngGuides: {},
@@ -619,6 +742,13 @@
           [1,4,'Y'],[1,5,'Y'],[2,4,'B'],[2,5,'B'],
           [1,6,'Y'],[1,7,'B'],[2,6,'B'],[2,7,'Y']
         ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 }
+        ],
+        demoFire: { col: 3, color: 'B' },
         hintSummary: '発火色と同じ青ゾロが来たとき、2列3段の赤(R)を絶縁シートにして2列目に青縦3を作る型です。',
         conflictNotes: {
           1: '⚠️ 色被り注意: 5列5段に青(B)を置くと右下の青雪崩が即暴発します！'
@@ -643,11 +773,12 @@
         initial: FULL_GTR_NADARE_BASE,
         fixedTsumos: [],
         hints: [],
-        hintSummary: '完全ランダム15手の実戦モードです。①〜③・⑤〜⑧で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
+        demoMoves: [],
+        hintSummary: '完全ランダム15手の実戦モードです。①〜③・⑤〜⑨で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
         conflictNotes: {},
         ngGuides: {},
         stepTips: [
-          '【判断の軸】欲しい色が来ないときは「入口(5列5段等)を塞がず、1つ先の先置きか1列目逃がし」を徹底しましょう。'
+          '【判断の軸】欲しい色が来ないときは「入口を塞がず先置き／1列目逃がし」、同色ゾロ連発は「孤立1個に3連結＋1列空け縦置き」を使いましょう。'
         ]
       },
       {
@@ -668,6 +799,13 @@
           [5,5,'R'],[5,6,'R'],
           [5,7,'Y'],[5,8,'R']
         ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 3, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 }
+        ],
+        demoFire: { col: 5, color: 'Y' },
         hintSummary: '緑Lと青雪崩が完成した直後に「青・緑」が同時被りしたピンチからのリカバリーです。',
         conflictNotes: {
           0: '⚠️ 二重被り発生: 緑(G)は1列6段・2列7段・4列5段で即暴発！青(B)は5列5段で青雪崩が即暴発します！',
@@ -682,7 +820,7 @@
           '2手目: 4列目に赤(下)→緑(上)を縦置き。9連鎖目の入口を作ります。',
           '3手目: 5列目に赤ゾロを縦置き！赤3連結を作りつつ青雪崩への蓋になります。',
           '4手目【仕上げ】: 5列目に黄(下)→赤(上)を縦置き！黄を消せば10連鎖確定です。',
-          '5手目以降: 5列7段の黄(Y)から＋1〜2連鎖伸ばして11〜12連鎖を完成させましょう！'
+          '5手目以降: この続きが「⑨赤4連発」の盤面です！お手本再生で12連鎖への伸ばし方も確認できます。'
         ]
       },
       {
@@ -703,6 +841,13 @@
           [2,6,'R'],[2,7,'G'],
           [1,8,'B'],[2,8,'G']
         ],
+        demoMoves: [
+          { x: 3, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 1 }
+        ],
+        demoFire: { col: 4, color: 'R' },
         hintSummary: '1列目高め多重の途中で座布団と同じ「黄ゾロ」が被ったピンチを、右側への逃がしでチャンスに変えるリカバリーです。',
         conflictNotes: {
           0: '⚠️ 座布団色(Y)被り: 1〜3列目に黄ゾロを置くと、緑の挟み込みや赤の繋ぎ口が塞がって詰まります！'
@@ -732,6 +877,13 @@
           [5,7,'Y'],[5,8,'R'],
           [3,7,'B'],[4,7,'Y']
         ],
+        demoMoves: [
+          { x: 5, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 3, rot: 3 }
+        ],
+        demoFire: { col: 4, color: 'Y' },
         hintSummary: '今欲しい赤(R)がNEXTに無く、NEXT2に見えている局面。「5列5段を空けつつ、6列目に10連鎖目の黄(Y)を先置きする」概念を学びます。',
         conflictNotes: {
           0: '⚠️ 入口厳守: 5列5段にYを置くと赤が生き埋め、Bを置くと青雪崩が即暴発します！NEXT2の赤ゾロのために5列5段を必ず空けてください。'
@@ -761,6 +913,13 @@
           [5,7,'Y'],[5,8,'R'],
           [6,7,'Y'],[6,8,'Y']
         ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 5, rot: 0 }
+        ],
+        demoFire: { col: 6, color: 'Y' },
         hintSummary: '⑦と同じ盤面で「6列目を高くしたくない・先置きしにくい」ときの別解。暴発しない1列目（青の上）へ逃がして右側を温存します。',
         conflictNotes: {
           0: '⚠️ 入口厳守: 5列5段は絶対NG。6列目に青(B)を下にして置いても青雪崩と合体します。安全な「1列5段の青の上」を使いましょう。'
@@ -785,7 +944,7 @@
     const VISIBLE_ROWS = 12;
     const INTERNAL_ROWS = 13;
 
-    let currentProbIdx = 6; // 初回は新設の「⑦先置き」からスタート
+    let currentProbIdx = 0; // 初回は新設の「⑨赤4連発」からスタート
     let grid = [];
     let tsumoQueue = [];
     let tsumoIdx = 0;
@@ -797,9 +956,14 @@
     let isBusted = false;
     let currentChain = 0;
     let poppingSet = new Set();
+    let justPlacedSet = new Set();
 
+    // お手本再生モード用状態
+    let isDemoMode = false;
+
+    // 発火テストモード用状態
     let isFireMode = false;
-    let fireColor = 'Y';
+    let fireColor = 'R';
     let preFireSnapshot = null;
 
     const $ = (id) => document.getElementById(id);
@@ -828,7 +992,7 @@
       return q;
     }
 
-    function loadProblem(idx, keepQueue = false) {
+    function loadProblem(idx, keepQueue = false, startInDemo = false) {
       currentProbIdx = idx;
       const p = getProb();
       grid = createEmptyGrid();
@@ -847,16 +1011,18 @@
       isSimulating = false;
       isBusted = false;
       isFireMode = false;
+      isDemoMode = startInDemo && p.demoMoves && p.demoMoves.length > 0;
       preFireSnapshot = null;
       currentChain = 0;
       poppingSet.clear();
+      justPlacedSet.clear();
 
-      if (p.category === 'preplace') {
-        setStatus('先置き・逃がし練習！NEXT2を見ながら1手目を決めてみよう', 'ok');
-      } else if (p.category === 'recovery') {
-        setStatus('色被りリカバリー問題！赤い×を避けて対処しよう', 'warn');
+      if (isDemoMode) {
+        setStatus('【お手本再生モード】下の「▶ 次のお手本」で1手ずつ解説付きで進みます', 'ok');
+      } else if (p.id === 'q9') {
+        setStatus('「▶️ お手本再生」を押すと、赤4連続のさばき方を1手ずつ実演します！', 'ok');
       } else {
-        setStatus('最大15手で11連鎖以上を組もう！（いつでも発火テスト可）', '');
+        setStatus('最大15手で目標連鎖を組もう！（右上の「▶️ お手本再生」で実演が見られます）', '');
       }
       renderTabs();
       render();
@@ -884,9 +1050,8 @@
       return -1;
     }
 
-    function getGhostCells() {
-      if (isFireMode || isSimulating || isBusted) return [];
-      const t = getTsumoPlacement(activeX, activeRot);
+    function getGhostCellsFor(x, rot) {
+      const t = getTsumoPlacement(x, rot);
       if (!t) return [];
       const temp = cloneGrid(grid);
       const res = [];
@@ -907,8 +1072,22 @@
       return res;
     }
 
+    function getGhostCells() {
+      if (isFireMode || isSimulating || isBusted) return [];
+      // お手本モード中は「次に置かれるお手本位置」をゴーストとしてプレビュー表示
+      if (isDemoMode) {
+        const p = getProb();
+        if (tsumoIdx < p.demoMoves.length) {
+          const m = p.demoMoves[tsumoIdx];
+          return getGhostCellsFor(m.x, m.rot);
+        }
+        return [];
+      }
+      return getGhostCellsFor(activeX, activeRot);
+    }
+
     function moveX(dx) {
-      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       let nx = activeX + dx;
       let sx = nx + (activeRot === 1 ? 1 : activeRot === 3 ? -1 : 0);
       if (nx < 0 || nx >= COLS || sx < 0 || sx >= COLS) return;
@@ -917,7 +1096,7 @@
     }
 
     function rotate(dir) {
-      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       let nRot = (activeRot + dir + 4) % 4;
       let nx = activeX;
       if (nRot === 1 && nx >= COLS - 1) nx = COLS - 2;
@@ -928,15 +1107,19 @@
     }
 
     function dropTsumo() {
-      if (isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
       const ghosts = getGhostCells();
       if (ghosts.length < 2) {
         setStatus('これ以上この列には積めません（12段上限）', 'err');
         return;
       }
 
-      history.push({ grid: cloneGrid(grid), tsumoIdx });
-      ghosts.forEach(({ c, r, color }) => { grid[r][c] = color; });
+      history.push({ grid: cloneGrid(grid), tsumoIdx, justPlaced: new Set(justPlacedSet) });
+      justPlacedSet.clear();
+      ghosts.forEach(({ c, r, color }) => {
+        grid[r][c] = color;
+        justPlacedSet.add(`${r},${c}`);
+      });
       tsumoIdx++;
       activeX = 2;
       activeRot = 0;
@@ -945,7 +1128,7 @@
       if (groups.length > 0) {
         isBusted = true;
         poppingSet = new Set(groups.flat().map(([r, c]) => `${r},${c}`));
-        setStatus('⚠️ 暴発しました！「1手戻す」で修正できます', 'err');
+        setStatus('⚠️ 色被りで暴発しました！「1手戻す」で修正できます', 'err');
       } else if (tsumoIdx >= tsumoQueue.length) {
         setStatus('15手完了！「発火テスト」で色と列を選んで確認しよう', 'ok');
       } else {
@@ -955,10 +1138,11 @@
     }
 
     function undo() {
-      if (isSimulating || isFireMode || history.length === 0) return;
+      if (isSimulating || isFireMode || isDemoMode || history.length === 0) return;
       const prev = history.pop();
       grid = prev.grid;
       tsumoIdx = prev.tsumoIdx;
+      justPlacedSet = prev.justPlaced || new Set();
       isBusted = false;
       currentChain = 0;
       poppingSet.clear();
@@ -969,10 +1153,111 @@
     }
 
     // =========================================================================
+    // お手本ステップ再生モード
+    // =========================================================================
+    function toggleDemoMode() {
+      if (isSimulating) return;
+      const p = getProb();
+      if (!p.demoMoves || p.demoMoves.length === 0) {
+        setStatus('フリーモードにはお手本データがありません（①〜③・⑤〜⑨でお試しください）', 'warn');
+        return;
+      }
+      if (!isDemoMode) {
+        // 最初からお手本再生モードでリセット開始
+        loadProblem(currentProbIdx, true, true);
+      } else {
+        // 通常操作モードに戻る
+        isDemoMode = false;
+        setStatus('手動操作モードに戻りました', '');
+        render();
+      }
+    }
+
+    async function demoNextStep() {
+      if (!isDemoMode || isSimulating) return;
+      const p = getProb();
+
+      // お手本手数が完了していたら、自動発火デモを実行
+      if (tsumoIdx >= p.demoMoves.length) {
+        if (!p.demoFire) return;
+        isSimulating = true;
+        const snapshot = cloneGrid(grid);
+        const colIdx = p.demoFire.col - 1;
+        const r = getDropRow(grid, colIdx, INTERNAL_ROWS);
+        if (r !== -1) grid[r][colIdx] = p.demoFire.color;
+        setStatus(`🔥 お手本発火！${p.demoFire.col}列目に ${p.demoFire.color} を投入...`, 'warn');
+        render();
+        await sleep(300);
+
+        currentChain = 0;
+        while (true) {
+          const matches = findMatches(grid);
+          if (matches.length === 0) break;
+          currentChain++;
+          poppingSet = new Set(matches.flat().map(([mr, mc]) => `${mr},${mc}`));
+          setStatus(`🔥 お手本実演: ${currentChain} 連鎖！`, 'warn');
+          render();
+          await sleep(360);
+          matches.flat().forEach(([mr, mc]) => { grid[mr][mc] = null; });
+          poppingSet.clear();
+          applyGravity(grid);
+          render();
+          await sleep(280);
+        }
+
+        setStatus(`🎉 お手本実演完了: ${currentChain}連鎖 達成！（「1手戻る」で発火前に戻れます）`, 'ok');
+        history.push({ grid: snapshot, tsumoIdx, justPlaced: new Set(justPlacedSet), isFireDemo: true });
+        isSimulating = false;
+        render();
+        return;
+      }
+
+      const move = p.demoMoves[tsumoIdx];
+      const ghosts = getGhostCellsFor(move.x, move.rot);
+      if (ghosts.length < 2) return;
+
+      history.push({ grid: cloneGrid(grid), tsumoIdx, justPlaced: new Set(justPlacedSet) });
+      justPlacedSet.clear();
+      ghosts.forEach(({ c, r, color }) => {
+        grid[r][c] = color;
+        justPlacedSet.add(`${r},${c}`);
+      });
+      tsumoIdx++;
+
+      if (tsumoIdx < p.demoMoves.length) {
+        setStatus(`お手本 ${tsumoIdx}/${p.demoMoves.length} 手目を配置しました（点線が次の配置先）`, 'ok');
+      } else {
+        setStatus(`お手本 ${tsumoIdx} 手すべて完了！もう一度「▶ 次のお手本」で発火実演します`, 'ok');
+      }
+      render();
+    }
+
+    function demoPrevStep() {
+      if (!isDemoMode || isSimulating || history.length === 0) return;
+      const prev = history.pop();
+      grid = prev.grid;
+      tsumoIdx = prev.tsumoIdx;
+      justPlacedSet = prev.justPlaced || new Set();
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus(`お手本 ${tsumoIdx}/${getProb().demoMoves.length} 手目に戻りました`, '');
+      render();
+    }
+
+    function demoTakeover() {
+      if (!isDemoMode || isSimulating) return;
+      isDemoMode = false;
+      activeX = 2;
+      activeRot = 0;
+      setStatus('お手本の続きから手動操作に切り替えました！11連鎖以上を目指そう', 'ok');
+      render();
+    }
+
+    // =========================================================================
     // 発火テストモード
     // =========================================================================
     function toggleFireMode() {
-      if (isSimulating || isBusted) return;
+      if (isSimulating || isBusted || isDemoMode) return;
       if (!isFireMode) {
         isFireMode = true;
         preFireSnapshot = cloneGrid(grid);
@@ -1110,7 +1395,7 @@
         const catClass = p.category !== 'base' ? ` ${p.category}` : '';
         btn.className = 'tab-btn' + catClass + (i === currentProbIdx ? ' active' : '');
         btn.textContent = p.tab;
-        btn.onclick = () => loadProblem(i, false);
+        btn.onclick = () => loadProblem(i, false, false);
         wrap.appendChild(btn);
       });
     }
@@ -1165,10 +1450,16 @@
       renderNextPair('next1', tsumoQueue[tsumoIdx]);
       renderNextPair('next2', tsumoQueue[tsumoIdx + 1]);
 
+      // 思考ガイド / お手本実況の表示
       const hintBox = $('hintBox');
       const conflictEl = $('hintConflict');
-      if (showHint && !isFireMode) {
-        hintBox.className = 'hint-box show';
+      const shouldShowBox = (showHint || isDemoMode) && !isFireMode;
+
+      if (shouldShowBox) {
+        hintBox.className = 'hint-box show' + (isDemoMode ? ' demo-style' : '');
+        $('hintBoxTitle').textContent = isDemoMode
+          ? '🎓 お手本ステップ解説（今なぜこの手を選ぶのか）'
+          : '💡 思考ガイド（なぜそう置くのか）';
         $('hintSummary').textContent = p.hintSummary;
 
         const conflictText = p.conflictNotes && p.conflictNotes[tsumoIdx];
@@ -1190,14 +1481,14 @@
       const hintMap = new Map(p.hints.map(([c, r, color]) => [`${r-1},${c-1}`, color]));
 
       const ngMap = new Map();
-      if (showHint && !isFireMode && p.ngGuides && p.ngGuides[tsumoIdx]) {
+      if ((showHint || isDemoMode) && !isFireMode && p.ngGuides && p.ngGuides[tsumoIdx]) {
         p.ngGuides[tsumoIdx].forEach(([c, r, label]) => {
           ngMap.set(`${r-1},${c-1}`, label);
         });
       }
 
       const boardWrap = $('boardWrap');
-      boardWrap.className = 'board-wrap' + (isFireMode ? ' fire-mode' : '');
+      boardWrap.className = 'board-wrap' + (isFireMode ? ' fire-mode' : isDemoMode ? ' demo-mode' : '');
 
       const boardEl = $('board');
       boardEl.innerHTML = '';
@@ -1212,7 +1503,7 @@
             cell.onclick = () => dropFirePuyo(c);
           }
 
-          if (showHint && !isFireMode && hintMap.has(key) && !grid[r][c]) {
+          if ((showHint || isDemoMode) && !isFireMode && hintMap.has(key) && !grid[r][c]) {
             const h = document.createElement('div');
             h.className = `puyo hint ${hintMap.get(key)}`;
             h.textContent = hintMap.get(key);
@@ -1228,7 +1519,8 @@
 
           if (grid[r][c]) {
             const d = document.createElement('div');
-            d.className = `puyo ${grid[r][c]}` + (poppingSet.has(key) ? ' pop' : '');
+            const isJust = justPlacedSet.has(key) ? ' just-placed' : '';
+            d.className = `puyo ${grid[r][c]}` + isJust + (poppingSet.has(key) ? ' pop' : '');
             d.textContent = grid[r][c];
             cell.appendChild(d);
           } else if (ghostMap.has(key)) {
@@ -1243,40 +1535,61 @@
         }
       }
 
-      $('normalControls').style.display = isFireMode ? 'none' : 'grid';
+      // 下部パネル切替
+      $('normalControls').style.display = (!isFireMode && !isDemoMode) ? 'grid' : 'none';
+      $('demoPanel').className = 'demo-panel' + (isDemoMode ? ' show' : '');
       $('firePanel').className = 'fire-panel' + (isFireMode ? ' show' : '');
+
+      // お手本ボタン制御
+      $('btnDemoMode').textContent = isDemoMode ? '⏹ お手本終了' : '▶️ お手本再生';
+      $('btnDemoMode').disabled = isSimulating || isFireMode || (!p.demoMoves || p.demoMoves.length === 0);
+      if (isDemoMode) {
+        const lastHistory = history[history.length - 1];
+        const alreadyFired = lastHistory && lastHistory.isFireDemo;
+        $('btnDemoNext').textContent = tsumoIdx < p.demoMoves.length ? `▶ 次のお手本 (${tsumoIdx + 1}/${p.demoMoves.length})` : '🔥 発火を実演';
+        $('btnDemoNext').disabled = isSimulating || alreadyFired;
+        $('btnDemoPrev').disabled = isSimulating || history.length === 0;
+        $('btnDemoTakeover').disabled = isSimulating || alreadyFired;
+      }
+
+      // 発火＆その他ボタン制御
       $('btnFireMode').textContent = isFireMode ? '発火終了' : '発火テスト';
       $('btnRestoreFire').style.display = isFireMode ? 'block' : 'none';
       $('btnRestoreFire').disabled = isSimulating;
 
-      const controlsDisabled = isSimulating || isBusted || isFireMode || tsumoIdx >= tsumoQueue.length;
+      const controlsDisabled = isSimulating || isBusted || isFireMode || isDemoMode || tsumoIdx >= tsumoQueue.length;
       ['btnLeft', 'btnRight', 'btnRotL', 'btnRotR', 'btnDrop'].forEach(id => {
         $(id).disabled = controlsDisabled;
       });
-      $('btnFireMode').disabled = isSimulating || isBusted;
-      $('btnUndo').disabled = isSimulating || isFireMode || history.length === 0;
+      $('btnFireMode').disabled = isSimulating || isBusted || isDemoMode;
+      $('btnUndo').disabled = isSimulating || isFireMode || isDemoMode || history.length === 0;
       $('btnHint').textContent = showHint ? 'ヒント: ON' : 'ヒント: OFF';
       $('btnHint').className = 'sub-btn' + (showHint ? ' active' : '');
-      $('btnHint').disabled = isFireMode;
-      $('btnReshuffle').disabled = isSimulating;
+      $('btnHint').disabled = isFireMode || isDemoMode;
+      $('btnReshuffle').disabled = isSimulating || isDemoMode;
 
       if (isFireMode) renderFireControls();
     }
 
+    // イベント登録
     $('btnLeft').onclick = () => moveX(-1);
     $('btnRight').onclick = () => moveX(1);
     $('btnRotL').onclick = () => rotate(-1);
     $('btnRotR').onclick = () => rotate(1);
     $('btnDrop').onclick = dropTsumo;
     $('btnUndo').onclick = undo;
+    $('btnDemoMode').onclick = toggleDemoMode;
+    $('btnDemoNext').onclick = demoNextStep;
+    $('btnDemoPrev').onclick = demoPrevStep;
+    $('btnDemoTakeover').onclick = demoTakeover;
     $('btnFireMode').onclick = toggleFireMode;
     $('btnRestoreFire').onclick = restoreBeforeFire;
-    $('btnReset').onclick = () => loadProblem(currentProbIdx, true);
-    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false);
+    $('btnReset').onclick = () => loadProblem(currentProbIdx, true, isDemoMode);
+    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false, false);
     $('btnHint').onclick = () => { showHint = !showHint; render(); };
 
     window.addEventListener('keydown', (e) => {
-      if (isFireMode) return;
+      if (isFireMode || isDemoMode) return;
       if (e.key === 'ArrowLeft') moveX(-1);
       else if (e.key === 'ArrowRight') moveX(1);
       else if (e.key === 'ArrowUp' || e.key === 'x' || e.key === 'X') rotate(1);
@@ -1285,7 +1598,7 @@
       else if (e.key === 'Backspace') undo();
     });
 
-    loadProblem(6, false);
+    loadProblem(0, false, false);
   </script>
 </body>
 </html>
