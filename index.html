@@ -777,4 +777,1195 @@
           4: [{ label: '蓋Y＋予備R', cells: [[5,9],[5,10]] }, { label: '下層赤', cells: [[4,5],[5,5],[5,6]] }],
           5: [{ label: '10連目(黄)', cells: [[5,7],[5,9],[6,9],[6,10]] }],
           6: [{ label: '11連目キーR', cells: [[4,9],[5,8],[6,7],[6,8]] }],
-          7: [{ label: '12連発火口!', cells: [[3,7],
+          7: [{ label: '12連発火口!', cells: [[3,7],[3,8],[3,9],[4,8]] }]
+        },
+        hintSummary: '同色4連続の鉄則：①孤立した赤にくっつけて11連目化 → ②2個目は離して温存 → ③先に赤を消す代わりに「5列10段に予備R」を仕込むのが超重要！',
+        conflictNotes: {
+          0: '⚠️ 4列7段はNG: 下の赤と同時消しになり連鎖が増えません！',
+          1: '⚠️ 4列7段はNG: 5列8段の赤と繋がり5連結で即暴発します！離して2列目に温存します。'
+        },
+        ngGuides: {
+          0: [[4,7,'×無駄']],
+          1: [[4,7,'×暴発']]
+        },
+        stepTips: [
+          '【1/7】点線枠の「11連目(赤3)」を作ります！孤立している5列8段の赤に6列目縦置きでくっつけます。',
+          '【2/7】2個目の赤ゾロは11連目と離れた「2列目」に縦置き。暴発を避けつつ将来の種として温存します。',
+          '【3/7】ここから点線枠「12連目(青)」を作ります。3列目に青ゾロを縦置きします。',
+          '【4/7】4列目にG(下)→B(上)！緑をクッションにしつつ、点線枠の「12連目(青3連結)」が完成します。',
+          '【5/7・最重要】5列目にY(下)→R(上)！上の赤を先に消すため、下の赤3連結を消すための「予備R(5,10)」をYの上に仕込みます。',
+          '【6/7】6列目に黄ゾロを縦置き！上の赤が消えた瞬間に落ちて5列7段の黄と合体する「10連目(黄)」が完成します。',
+          '【7/7・仕上げ】4列目にR(下)→G(上)！12連目の青が消えるとこの赤(4,9)が落ちて11連目の赤が発火します。',
+          '✅ 12連鎖完成！「🔥 発火を実演」を押すと、3列9段に青を1個落として12連鎖が最後まで繋がる様子を実演します！'
+        ]
+      },
+      {
+        id: 'q1',
+        tab: '①座布団+右',
+        category: 'base',
+        title: '① 座布団＋4列R-G縦置き（右へ伸ばす）',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','Y'], ['Y','B'], ['G','G'], ['G','Y'], ['R','G']],
+        hints: [
+          [2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'B'],
+          [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y'],[4,5,'R'],[4,6,'G']
+        ],
+        demoMoves: [
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 2, rot: 0 },
+          { x: 3, rot: 0 }
+        ],
+        demoFire: [{ col: 2, color: 'G' }],
+        stepFocus: {
+          0: [{ label: '7連目(座布団)', cells: [[1,4],[2,4],[3,4]] }],
+          1: [{ label: 'GTRキー青', cells: [[1,5]] }, { label: '7連目(座布団)', cells: [[1,4],[2,4],[3,4]] }],
+          2: [{ label: '8連目(緑L)', cells: [[2,5],[2,6],[3,5]] }],
+          3: [{ label: '8連目(緑L)', cells: [[2,5],[2,6],[3,5]] }, { label: '落とし黄', cells: [[3,6]] }],
+          4: [{ label: '9連目入口(赤)', cells: [[4,5],[4,6]] }],
+          5: [{ label: '8連発火口', cells: [[2,5],[2,6],[2,7],[3,5]] }]
+        },
+        hintSummary: '1列目を5段で早めに確定させ、緑L字の右（4列5段）を繋ぎ口にして5〜6列目の上部へ折り返す型です。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '1手目: 2〜3列に黄を横置きし、点線枠の「7連目(座布団)」の床を作ります。',
+          '2手目: 1列目に黄→青と縦置き。1列目4段の黄が絶縁シートになります。',
+          '3手目: 座布団の上に緑を縦置きし、点線枠「8連目(緑L)」の軸を作ります。',
+          '4手目: 3列目に緑→黄と縦置き。座布団落としの予約です。',
+          '5手目【要】: 4列目に赤(下)→緑(上)を縦置き！点線枠「9連目入口」が完成します。',
+          '✅ 5手完了！「🔥 発火を実演」でまず8連鎖の繋がりを確認できます。実戦では「自分で続く」から4列5段の赤を右側へ伸ばします。'
+        ]
+      },
+      {
+        id: 'q2',
+        tab: '②1列目高め',
+        category: 'base',
+        title: '② 1列目高め（8段縦積み・挟み込み）',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','Y'], ['Y','G'], ['R','R'], ['G','Y'], ['R','G'], ['B','G']],
+        hints: [
+          [2,4,'Y'],[3,4,'Y'],[1,4,'Y'],[1,5,'G'],
+          [2,5,'R'],[3,5,'R'],[1,6,'G'],[1,7,'Y'],
+          [2,6,'R'],[2,7,'G'],[1,8,'B'],[2,8,'G']
+        ],
+        demoMoves: [
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 1 }
+        ],
+        demoFire: [{ col: 4, color: 'R' }],
+        stepFocus: {
+          0: [{ label: '7連目(座布団)', cells: [[1,4],[2,4],[3,4]] }],
+          1: [{ label: '8連目(緑)', cells: [[1,5],[1,6]] }],
+          2: [{ label: '9連目(赤)', cells: [[2,5],[3,5],[2,6]] }],
+          3: [{ label: '挟み込み', cells: [[1,5],[1,6],[1,7]] }],
+          4: [{ label: '9連目(赤3)', cells: [[2,5],[2,6],[3,5]] }],
+          5: [{ label: 'GTR青温存', cells: [[1,8]] }, { label: '8連目キー緑', cells: [[2,7],[2,8]] }],
+          6: [{ label: '9連発火口!', cells: [[2,5],[2,6],[3,5],[4,5]] }]
+        },
+        hintSummary: 'GTR発火用の青(B)を8段目まで温存し、1列目を縦に高く使って多重だけで9連鎖を確定させる型です。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '1手目: 2〜3列に黄を横置きし、点線枠「7連目(座布団)」を作ります。',
+          '2手目【要】: 1列目に黄→緑を縦置き。青を乗せず別色(緑)を積みます。',
+          '3手目: 2〜3列5段目に赤を横置きし、点線枠「9連目(赤)」の土台を作ります。',
+          '4手目: 1列目に緑→黄を縦置き。緑の上に座布団落としの黄を挟みます。',
+          '5手目: 2列目に赤→緑を縦置き（緑は斜めなので暴発しません）。',
+          '6手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！9連鎖が確定します。',
+          '✅ 6手完了！「🔥 発火を実演」で4列5段に赤を落として9連鎖が繋がる様子を確認できます！'
+        ]
+      },
+      {
+        id: 'q3',
+        tab: '③青ゾロ縦3',
+        category: 'base',
+        title: '③ 青ゾロ対処・2列目縦3（雪崩共存）',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [['Y','Y'], ['B','B'], ['Y','B'], ['B','Y']],
+        hints: [
+          [1,4,'Y'],[1,5,'Y'],[2,4,'B'],[2,5,'B'],
+          [1,6,'Y'],[1,7,'B'],[2,6,'B'],[2,7,'Y']
+        ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 }
+        ],
+        demoFire: [{ col: 3, color: 'B' }],
+        stepFocus: {
+          0: [{ label: '7連目(黄縦3)', cells: [[1,4],[1,5],[1,6]] }],
+          1: [{ label: '8連目(青縦3)', cells: [[2,4],[2,5],[2,6]] }],
+          2: [{ label: '7連目＋GTR青', cells: [[1,4],[1,5],[1,6],[1,7]] }],
+          3: [{ label: '8連目(青縦3)', cells: [[2,4],[2,5],[2,6]] }, { label: '落とし黄', cells: [[2,7]] }],
+          4: [{ label: '8連発火口!', cells: [[2,4],[2,5],[2,6],[3,4]] }]
+        },
+        hintSummary: '発火色と同じ青ゾロが来たとき、2列3段の赤(R)を絶縁シートにして2列目に青縦3を作る型です。',
+        conflictNotes: {
+          1: '⚠️ 色被り注意: 5列5段に青(B)を置くと右下の青雪崩が即暴発します！'
+        },
+        ngGuides: {
+          1: [[5,5,'×B']]
+        },
+        stepTips: [
+          '1手目: 1列目に黄ゾロを縦置き。点線枠「7連目(黄縦3)」の準備です。',
+          '2手目【要】: 青ゾロを2列4〜5段に縦置き！点線枠「8連目(青縦3)」を作ります。',
+          '3手目: 1列目に黄→青を縦置き。GTR発火用の青を7段目まで温存します。',
+          '4手目: 2列目に青→黄を縦置き。青縦3→黄4連結→GTRまで8連鎖が確定します。',
+          '✅ 4手完了！「🔥 発火を実演」で3列4段に青を落として8連鎖を確認できます！'
+        ]
+      },
+      {
+        id: 'q4',
+        tab: '④フリー15',
+        category: 'base',
+        title: '④ 右側完成・自由15手チャレンジ',
+        goalChains: 11,
+        initial: FULL_GTR_NADARE_BASE,
+        fixedTsumos: [],
+        hints: [],
+        demoMoves: [],
+        stepFocus: {},
+        hintSummary: '完全ランダム15手の実戦モードです。①〜③・⑤〜⑨で学んだ判断基準を使い分けて11連鎖以上を目指しましょう。',
+        conflictNotes: {},
+        ngGuides: {},
+        stepTips: [
+          '【判断の軸】欲しい色が来ないときは「入口を塞がず先置き／1列目逃がし」、同色ゾロ連発は「⑨赤4連発」の予備キー思考を使いましょう。'
+        ]
+      },
+      {
+        id: 'q5',
+        tab: '⑤被りA',
+        category: 'recovery',
+        title: '⑤【リカバリー】緑L＋青雪崩の同時被り',
+        goalChains: 11,
+        initial: [
+          ...FULL_GTR_NADARE_BASE,
+          [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'B'],
+          [2,5,'G'],[2,6,'G'],[3,5,'G'],[3,6,'Y']
+        ],
+        fixedTsumos: [['B','G'], ['R','G'], ['R','R'], ['Y','R']],
+        hints: [
+          [1,6,'B'],[1,7,'G'],
+          [4,5,'R'],[4,6,'G'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R']
+        ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 3, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 }
+        ],
+        demoFire: [{ col: 6, color: 'Y' }, { col: 6, color: 'Y' }, { col: 6, color: 'Y' }],
+        stepFocus: {
+          0: [{ label: '5連結逃がし', cells: [[1,5],[1,6]] }],
+          1: [{ label: '9連目(赤)', cells: [[4,5],[4,6]] }],
+          2: [{ label: '9連目(赤3)', cells: [[4,5],[5,5],[5,6]] }],
+          3: [{ label: '10連目入口', cells: [[5,7],[5,8]] }],
+          4: [{ label: '10連発火(黄)', cells: [[5,7],[6,7],[6,8],[6,9]] }]
+        },
+        hintSummary: '緑Lと青雪崩が完成した直後に「青・緑」が同時被りしたピンチからのリカバリーです。',
+        conflictNotes: {
+          0: '⚠️ 二重被り発生: 緑(G)は1列6段・2列7段・4列5段で即暴発！青(B)は5列5段で青雪崩が即暴発します！',
+          1: '⚠️ 緑被り継続: 4列5段に緑(G)を下にして置くと暴発します。必ず赤(R)を下にして絶縁してください。'
+        },
+        ngGuides: {
+          0: [[1,6,'×G'],[2,7,'×G'],[4,5,'×G'],[5,5,'×B']],
+          1: [[4,5,'×G']]
+        },
+        stepTips: [
+          '1手目【リカバリー】: 点線枠の1列5段の青の上は暴発しません！青(下)→緑(上)で逃がし5連結ボーナスにします。',
+          '2手目: 4列目に赤(下)→緑(上)を縦置き。9連目の入口を作ります。',
+          '3手目: 5列目に赤ゾロを縦置き！点線枠「9連目(赤3)」が完成します。',
+          '4手目【仕上げ】: 5列目に黄(下)→赤(上)を縦置き！黄を消せば10連鎖確定です。',
+          '✅ 4手完了！「🔥 発火を実演」で6列目に黄を補って10連鎖を確認できます（この続きが⑨赤4連発です）。'
+        ]
+      },
+      {
+        id: 'q6',
+        tab: '⑥被りB',
+        category: 'recovery',
+        title: '⑥【リカバリー】1列目高め中の黄ゾロ被り',
+        goalChains: 11,
+        initial: [
+          ...FULL_GTR_NADARE_BASE,
+          [1,4,'Y'],[2,4,'Y'],[3,4,'Y'],[1,5,'G'],
+          [2,5,'R'],[3,5,'R']
+        ],
+        fixedTsumos: [['Y','Y'], ['G','Y'], ['R','G'], ['B','G']],
+        hints: [
+          [4,5,'Y'],[5,5,'Y'],
+          [1,6,'G'],[1,7,'Y'],
+          [2,6,'R'],[2,7,'G'],
+          [1,8,'B'],[2,8,'G']
+        ],
+        demoMoves: [
+          { x: 3, rot: 1 },
+          { x: 0, rot: 0 },
+          { x: 1, rot: 0 },
+          { x: 0, rot: 1 }
+        ],
+        demoFire: [{ col: 3, color: 'R' }],
+        stepFocus: {
+          0: [{ label: '右側へ蓋逃がし', cells: [[4,5],[5,5]] }],
+          1: [{ label: '8連目(緑挟み)', cells: [[1,5],[1,6],[1,7]] }],
+          2: [{ label: '9連目(赤3)', cells: [[2,5],[2,6],[3,5]] }],
+          3: [{ label: 'GTR青＋緑キー', cells: [[1,8],[2,7],[2,8]] }],
+          4: [{ label: '9連発火口!', cells: [[2,5],[2,6],[3,5],[3,6]] }]
+        },
+        hintSummary: '1列目高め多重の途中で座布団と同じ「黄ゾロ」が被ったピンチを、右側への逃がしでチャンスに変えるリカバリーです。',
+        conflictNotes: {
+          0: '⚠️ 座布団色(Y)被り: 1〜3列目に黄ゾロを置くと、緑の挟み込みや赤の繋ぎ口が塞がって詰まります！'
+        },
+        ngGuides: {
+          0: [[1,6,'×詰'],[2,6,'×蓋'],[3,6,'×蓋']]
+        },
+        stepTips: [
+          '1手目【リカバリー】: 点線枠「4列5段・5列5段」に横置き！下の青雪崩への蓋と10連鎖目の床を1手で同時に作ります。',
+          '2手目: 左上が綺麗なまま残ったので、1列目に緑(下)→黄(上)を縦置きします。',
+          '3手目: 2列目に赤(下)→緑(上)を縦置きし、点線枠「9連目(赤3)」を作ります。',
+          '4手目【仕上げ】: 1列8段に青、2列8段に緑を横置き！9連鎖が確定します。',
+          '✅ 4手完了！「🔥 発火を実演」で3列6段に赤を落として9連鎖を確認できます！'
+        ]
+      },
+      {
+        id: 'q7',
+        tab: '⑦先置き',
+        category: 'preplace',
+        title: '⑦【先置き】赤がない→6列目に10連鎖目を予約',
+        goalChains: 11,
+        initial: RED_WAIT_BASE,
+        fixedTsumos: [['Y','B'], ['R','R'], ['Y','R'], ['Y','B']],
+        hints: [
+          [6,7,'Y'],[6,8,'B'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R'],
+          [3,7,'B'],[4,7,'Y']
+        ],
+        demoMoves: [
+          { x: 5, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 3, rot: 3 }
+        ],
+        demoFire: [{ col: 4, color: 'Y' }],
+        stepFocus: {
+          0: [{ label: '10連目先置き', cells: [[6,7],[6,8]] }],
+          1: [{ label: '9連目(赤3)', cells: [[4,5],[5,5],[5,6]] }],
+          2: [{ label: '10連目連結', cells: [[5,7],[6,7]] }, { label: '9連キーR', cells: [[5,8]] }],
+          3: [{ label: '10連目(黄3)', cells: [[4,7],[5,7],[6,7]] }],
+          4: [{ label: '10連発火口!', cells: [[4,7],[4,8],[5,7],[6,7]] }]
+        },
+        hintSummary: '今欲しい赤(R)がNEXTに無く、NEXT2に見えている局面。「5列5段を空けつつ、6列目に10連鎖目の黄(Y)を先置きする」概念を学びます。',
+        conflictNotes: {
+          0: '⚠️ 入口厳守: 5列5段にYを置くと赤が生き埋め、Bを置くと青雪崩が即暴発します！NEXT2の赤ゾロのために5列5段を必ず空けてください。'
+        },
+        ngGuides: {
+          0: [[5,5,'×厳禁']]
+        },
+        stepTips: [
+          '1手目【先置き】: 点線枠の6列目に黄(下)→青(上)を縦置き！「10連目の黄」と「11連目の青」を先に予約します。',
+          '2手目【回収】: 空けておいた5列5〜6段に赤ゾロを縦置き！点線枠「9連目(赤3)」が完成します。',
+          '3手目【連結】: 5列目に黄(下)→赤(上)を縦置き！先置きした6列7段の黄と合体します。',
+          '4手目【10連鎖確定】: 左回転して「3列7段B・4列7段Y」と横置き！点線枠「10連目(黄3)」が完成します。',
+          '✅ 4手完了！「🔥 発火を実演」で4列8段に黄を落として10連鎖が繋がる様子を確認できます！'
+        ]
+      },
+      {
+        id: 'q8',
+        tab: '⑧端逃がし',
+        category: 'preplace',
+        title: '⑧【逃がし】右側を汚さず1列目に吸収して待つ',
+        goalChains: 11,
+        initial: RED_WAIT_BASE,
+        fixedTsumos: [['B','Y'], ['R','R'], ['Y','R'], ['Y','Y']],
+        hints: [
+          [1,6,'B'],[1,7,'Y'],
+          [5,5,'R'],[5,6,'R'],
+          [5,7,'Y'],[5,8,'R'],
+          [6,7,'Y'],[6,8,'Y']
+        ],
+        demoMoves: [
+          { x: 0, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 4, rot: 0 },
+          { x: 5, rot: 0 }
+        ],
+        demoFire: [{ col: 6, color: 'Y' }],
+        stepFocus: {
+          0: [{ label: '5連結逃がし', cells: [[1,5],[1,6]] }],
+          1: [{ label: '9連目(赤3)', cells: [[4,5],[5,5],[5,6]] }],
+          2: [{ label: '10連目＋キーR', cells: [[5,7],[5,8]] }],
+          3: [{ label: '10連目(黄L)', cells: [[5,7],[6,7],[6,8]] }],
+          4: [{ label: '10連発火口!', cells: [[5,7],[6,7],[6,8],[6,9]] }]
+        },
+        hintSummary: '⑦と同じ盤面で「6列目を高くしたくない・先置きしにくい」ときの別解。暴発しない1列目（青の上）へ逃がして右側を温存します。',
+        conflictNotes: {
+          0: '⚠️ 入口厳守: 5列5段は絶対NG。6列目に青(B)を下にして置いても青雪崩と合体します。安全な「1列5段の青の上」を使いましょう。'
+        },
+        ngGuides: {
+          0: [[5,5,'×厳禁'],[6,7,'×B']]
+        },
+        stepTips: [
+          '1手目【ボーナス逃がし】: 点線枠の1列目に青(下)→黄(上)を縦置き！暴発せずGTR発火時に5連結ボーナスになります。',
+          '2手目【回収】: 右側が綺麗なままなので、5列5〜6段に赤ゾロをそのまま縦置きします。',
+          '3手目: 5列目に黄(下)→赤(上)を縦置きし、赤落としのRを乗せます。',
+          '4手目【10連鎖確定】: 6列目に黄ゾロを縦置き！点線枠「10連目(黄L)」が完成します。',
+          '✅ 4手完了！「🔥 発火を実演」で6列9段に黄を落として10連鎖を確認できます！'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 自己ベスト保存管理（LocalStorage / 例外安全ラッパー）
+    // =========================================================================
+    function loadBestRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveBestRecord(probId, chain, goal) {
+      if (chain <= 0) return false;
+      const records = loadBestRecords();
+      const prev = records[probId] || { bestChain: 0, cleared: false };
+      let updated = false;
+
+      if (chain > prev.bestChain) {
+        prev.bestChain = chain;
+        updated = true;
+      }
+      if (chain >= goal && !prev.cleared) {
+        prev.cleared = true;
+        updated = true;
+      }
+      records[probId] = prev;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        // プライベートブラウズ等で保存不可の場合も動作継続
+      }
+      return updated;
+    }
+
+    // =========================================================================
+    // コアロジック（表示12段・内部13段 / y=0が最下段）
+    // =========================================================================
+    const COLS = 6;
+    const VISIBLE_ROWS = 12;
+    const INTERNAL_ROWS = 13;
+
+    let currentProbIdx = 0;
+    let grid = [];
+    let tsumoQueue = [];
+    let tsumoIdx = 0;
+    let activeX = 2;
+    let activeRot = 0;
+    let history = [];
+    let showHint = true;
+    let isSimulating = false;
+    let isBusted = false;
+    let currentChain = 0;
+    let poppingSet = new Set();
+    let justPlacedSet = new Set();
+
+    let isDemoMode = false;
+
+    let isFireMode = false;
+    let fireColor = 'R';
+    let preFireSnapshot = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function createEmptyGrid() {
+      return Array.from({ length: INTERNAL_ROWS }, () => Array(COLS).fill(null));
+    }
+
+    function cloneGrid(g) {
+      return g.map(row => [...row]);
+    }
+
+    function getProb() {
+      return PROBLEMS[currentProbIdx];
+    }
+
+    function randColor() {
+      return RANDOM_COLORS[Math.floor(Math.random() * RANDOM_COLORS.length)];
+    }
+
+    function buildTsumoQueue(prob) {
+      const q = prob.fixedTsumos.map(pair => [...pair]);
+      while (q.length < TOTAL_MOVES) {
+        q.push([randColor(), randColor()]);
+      }
+      return q;
+    }
+
+    function loadProblem(idx, keepQueue = false, startInDemo = false) {
+      currentProbIdx = idx;
+      const p = getProb();
+      grid = createEmptyGrid();
+      p.initial.forEach(([c, r, color]) => {
+        if (r - 1 >= 0 && r - 1 < INTERNAL_ROWS && c - 1 >= 0 && c - 1 < COLS) {
+          grid[r - 1][c - 1] = color;
+        }
+      });
+      if (!keepQueue || tsumoQueue.length === 0) {
+        tsumoQueue = buildTsumoQueue(p);
+      }
+      tsumoIdx = 0;
+      activeX = 2;
+      activeRot = 0;
+      history = [];
+      isSimulating = false;
+      isBusted = false;
+      isFireMode = false;
+      isDemoMode = startInDemo && p.demoMoves && p.demoMoves.length > 0;
+      preFireSnapshot = null;
+      currentChain = 0;
+      poppingSet.clear();
+      justPlacedSet.clear();
+
+      if (isDemoMode) {
+        setStatus('【お手本再生モード】黄色の点線枠に注目しながら「▶ 次のお手本」で進めよう！', 'ok');
+      } else if (p.id === 'q9') {
+        setStatus('「▶️ お手本再生」を押すと、点線枠ガイド付きで12連鎖の組み方を実演します！', 'ok');
+      } else {
+        setStatus('最大15手で目標連鎖を組もう！（手動発火で自己ベストが自動保存されます）', '');
+      }
+      renderTabs();
+      render();
+    }
+
+    function setStatus(text, type) {
+      const el = $('statusMsg');
+      el.textContent = text;
+      el.className = 'status-msg ' + (type || '');
+    }
+
+    function getTsumoPlacement(x, rot) {
+      if (tsumoIdx >= tsumoQueue.length) return null;
+      const [pivotColor, subColor] = tsumoQueue[tsumoIdx];
+      let sx = x;
+      if (rot === 1) sx = x + 1;
+      if (rot === 3) sx = x - 1;
+      return { px: x, sx, rot, pivotColor, subColor };
+    }
+
+    function getDropRow(g, col, maxRow = VISIBLE_ROWS) {
+      for (let r = 0; r < maxRow; r++) {
+        if (!g[r][col]) return r;
+      }
+      return -1;
+    }
+
+    function getGhostCellsFor(x, rot) {
+      const t = getTsumoPlacement(x, rot);
+      if (!t) return [];
+      const temp = cloneGrid(grid);
+      const res = [];
+      const put = (col, color, isPivot) => {
+        const r = getDropRow(temp, col, VISIBLE_ROWS);
+        if (r === -1) return false;
+        temp[r][col] = color;
+        res.push({ c: col, r, color, isPivot });
+        return true;
+      };
+      if (t.rot === 2) {
+        put(t.sx, t.subColor, false);
+        put(t.px, t.pivotColor, true);
+      } else {
+        put(t.px, t.pivotColor, true);
+        put(t.sx, t.subColor, false);
+      }
+      return res;
+    }
+
+    function getGhostCells() {
+      if (isFireMode || isSimulating || isBusted) return [];
+      if (isDemoMode) {
+        const p = getProb();
+        if (tsumoIdx < p.demoMoves.length) {
+          const m = p.demoMoves[tsumoIdx];
+          return getGhostCellsFor(m.x, m.rot);
+        }
+        return [];
+      }
+      return getGhostCellsFor(activeX, activeRot);
+    }
+
+    function moveX(dx) {
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      let nx = activeX + dx;
+      let sx = nx + (activeRot === 1 ? 1 : activeRot === 3 ? -1 : 0);
+      if (nx < 0 || nx >= COLS || sx < 0 || sx >= COLS) return;
+      activeX = nx;
+      render();
+    }
+
+    function rotate(dir) {
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      let nRot = (activeRot + dir + 4) % 4;
+      let nx = activeX;
+      if (nRot === 1 && nx >= COLS - 1) nx = COLS - 2;
+      if (nRot === 3 && nx <= 0) nx = 1;
+      activeX = nx;
+      activeRot = nRot;
+      render();
+    }
+
+    function dropTsumo() {
+      if (isDemoMode || isFireMode || isSimulating || isBusted || tsumoIdx >= tsumoQueue.length) return;
+      const ghosts = getGhostCells();
+      if (ghosts.length < 2) {
+        setStatus('これ以上この列には積めません（12段上限）', 'err');
+        return;
+      }
+
+      history.push({ grid: cloneGrid(grid), tsumoIdx, justPlaced: new Set(justPlacedSet) });
+      justPlacedSet.clear();
+      ghosts.forEach(({ c, r, color }) => {
+        grid[r][c] = color;
+        justPlacedSet.add(`${r},${c}`);
+      });
+      tsumoIdx++;
+      activeX = 2;
+      activeRot = 0;
+
+      const groups = findMatches(grid);
+      if (groups.length > 0) {
+        isBusted = true;
+        poppingSet = new Set(groups.flat().map(([r, c]) => `${r},${c}`));
+        setStatus('⚠️ 色被りで暴発しました！「1手戻す」で修正できます', 'err');
+      } else if (tsumoIdx >= tsumoQueue.length) {
+        setStatus('15手完了！「発火テスト」で色と列を選んで確認しよう', 'ok');
+      } else {
+        setStatus(`残り ${tsumoQueue.length - tsumoIdx} 手（いつでも発火テスト可）`, '');
+      }
+      render();
+    }
+
+    function undo() {
+      if (isSimulating || isFireMode || isDemoMode || history.length === 0) return;
+      const prev = history.pop();
+      grid = prev.grid;
+      tsumoIdx = prev.tsumoIdx;
+      justPlacedSet = prev.justPlaced || new Set();
+      isBusted = false;
+      currentChain = 0;
+      poppingSet.clear();
+      activeX = 2;
+      activeRot = 0;
+      setStatus('1手戻しました', '');
+      render();
+    }
+
+    // =========================================================================
+    // 振り返り用盤面コピー機能（発火モード中は自動で「発火前の盤面」をコピー）
+    // =========================================================================
+    function formatPair(pair) {
+      if (!pair) return 'なし';
+      return `下(軸)${pair[0]}・上(子)${pair[1]}`;
+    }
+
+    function buildReviewText() {
+      const p = getProb();
+      const targetGrid = (isFireMode && preFireSnapshot) ? preFireSnapshot : grid;
+      const records = loadBestRecords();
+      const rec = records[p.id];
+      const bestText = rec && rec.bestChain > 0 ? `${rec.bestChain}連鎖` : '未記録';
+      const resultText = currentChain > 0 ? ` / 結果: ${currentChain}連鎖` : '';
+
+      const lines = [
+        '【GTRトレーニング振り返り】',
+        `問題: ${p.title}`,
+        `手数: ${tsumoIdx}/${tsumoQueue.length}${resultText} (BEST: ${bestText})`,
+        `NEXT: ${formatPair(tsumoQueue[tsumoIdx])} / NEXT2: ${formatPair(tsumoQueue[tsumoIdx + 1])}`,
+        ''
+      ];
+
+      for (let r = VISIBLE_ROWS - 1; r >= 0; r--) {
+        const rowNum = String(r + 1).padStart(2, '0');
+        const rowStr = targetGrid[r].map(cell => cell || '.').join('');
+        lines.push(`${rowNum}|${rowStr}`);
+      }
+      lines.push('  +------');
+      lines.push('   123456');
+
+      return lines.join('\n');
+    }
+
+    async function copyBoardForReview() {
+      if (isSimulating) return;
+      const text = buildReviewText();
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          setStatus('📋 振り返り用盤面をコピーしました！（メモやチャットに貼れます）', 'ok');
+          return;
+        }
+      } catch (e) {
+        // フォールバックへ進む
+      }
+
+      // フォールバック：手動コピー用モーダルを表示
+      $('copyTextarea').value = text;
+      $('copyModal').className = 'modal-bg show';
+      $('copyTextarea').focus();
+      $('copyTextarea').select();
+    }
+
+    // =========================================================================
+    // お手本ステップ再生モード
+    // =========================================================================
+    function toggleDemoMode() {
+      if (isSimulating) return;
+      const p = getProb();
+      if (!p.demoMoves || p.demoMoves.length === 0) {
+        setStatus('フリーモードにはお手本データがありません（①〜③・⑤〜⑨でお試しください）', 'warn');
+        return;
+      }
+      if (!isDemoMode) {
+        loadProblem(currentProbIdx, true, true);
+      } else {
+        const lastHistory = history[history.length - 1];
+        if (lastHistory && lastHistory.isFireDemo) {
+          const prev = history.pop();
+          grid = prev.grid;
+          tsumoIdx = prev.tsumoIdx;
+          currentChain = 0;
+          poppingSet.clear();
+        }
+        isDemoMode = false;
+        setStatus('手動操作モードに戻りました', '');
+        render();
+      }
+    }
+
+    async function demoNextStep() {
+      if (!isDemoMode || isSimulating) return;
+      const p = getProb();
+
+      if (tsumoIdx >= p.demoMoves.length) {
+        if (!p.demoFire || p.demoFire.length === 0) return;
+        isSimulating = true;
+        const snapshot = cloneGrid(grid);
+        justPlacedSet.clear();
+
+        for (const fd of p.demoFire) {
+          const colIdx = fd.col - 1;
+          const r = getDropRow(grid, colIdx, VISIBLE_ROWS);
+          if (r !== -1) grid[r][colIdx] = fd.color;
+        }
+        setStatus('🔥 お手本発火！連鎖シミュレーション中...', 'warn');
+        render();
+        await sleep(320);
+
+        currentChain = 0;
+        while (true) {
+          const matches = findMatches(grid);
+          if (matches.length === 0) break;
+          currentChain++;
+          poppingSet = new Set(matches.flat().map(([mr, mc]) => `${mr},${mc}`));
+          setStatus(`🔥 お手本実演: ${currentChain} 連鎖！`, 'warn');
+          render();
+          await sleep(350);
+          matches.flat().forEach(([mr, mc]) => { grid[mr][mc] = null; });
+          poppingSet.clear();
+          applyGravity(grid);
+          render();
+          await sleep(270);
+        }
+
+        setStatus(`🎉 お手本実演完了: ${currentChain}連鎖！（※お手本は自己ベスト対象外）`, 'ok');
+        history.push({ grid: snapshot, tsumoIdx, justPlaced: new Set(), isFireDemo: true });
+        isSimulating = false;
+        render();
+        return;
+      }
+
+      const move = p.demoMoves[tsumoIdx];
+      const ghosts = getGhostCellsFor(move.x, move.rot);
+      if (ghosts.length < 2) return;
+
+      history.push({ grid: cloneGrid(grid), tsumoIdx, justPlaced: new Set(justPlacedSet) });
+      justPlacedSet.clear();
+      ghosts.forEach(({ c, r, color }) => {
+        grid[r][c] = color;
+        justPlacedSet.add(`${r},${c}`);
+      });
+      tsumoIdx++;
+
+      if (tsumoIdx < p.demoMoves.length) {
+        setStatus(`お手本 ${tsumoIdx}/${p.demoMoves.length} 手目を配置（次の点線枠に注目！）`, 'ok');
+      } else {
+        setStatus(`お手本 ${tsumoIdx} 手すべて完了！「🔥 発火を実演」で連鎖を確認しよう`, 'ok');
+      }
+      render();
+    }
+
+    function demoPrevStep() {
+      if (!isDemoMode || isSimulating || history.length === 0) return;
+      const prev = history.pop();
+      grid = prev.grid;
+      tsumoIdx = prev.tsumoIdx;
+      justPlacedSet = prev.justPlaced || new Set();
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus(`お手本 ${tsumoIdx}/${getProb().demoMoves.length} 手目に戻りました`, '');
+      render();
+    }
+
+    function demoTakeover() {
+      if (!isDemoMode || isSimulating) return;
+      isDemoMode = false;
+      activeX = 2;
+      activeRot = 0;
+      setStatus('お手本の続きから手動操作に切り替えました！', 'ok');
+      render();
+    }
+
+    // =========================================================================
+    // 発火テストモード（手動結果のみ自己ベストへ自動保存）
+    // =========================================================================
+    function toggleFireMode() {
+      if (isSimulating || isBusted || isDemoMode) return;
+      if (!isFireMode) {
+        isFireMode = true;
+        preFireSnapshot = cloneGrid(grid);
+        currentChain = 0;
+        poppingSet.clear();
+        setStatus('【発火モード】下の色を選び、落としたい列(1〜6)をタップ！', 'warn');
+      } else {
+        exitFireMode(true);
+      }
+      render();
+    }
+
+    function exitFireMode(restore) {
+      if (isSimulating) return;
+      if (restore && preFireSnapshot) {
+        grid = cloneGrid(preFireSnapshot);
+      }
+      isFireMode = false;
+      preFireSnapshot = null;
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus('発火前の盤面に戻しました。続けて配置できます', '');
+      render();
+    }
+
+    function restoreBeforeFire() {
+      if (isSimulating || !preFireSnapshot) return;
+      grid = cloneGrid(preFireSnapshot);
+      currentChain = 0;
+      poppingSet.clear();
+      setStatus('発火前にリセットしました。別の色や列を試せます', 'warn');
+      render();
+    }
+
+    async function dropFirePuyo(colIdx) {
+      if (!isFireMode || isSimulating) return;
+      const r = getDropRow(grid, colIdx, VISIBLE_ROWS);
+      if (r === -1) {
+        setStatus(`${colIdx + 1}列目は12段上限のため置けません`, 'err');
+        return;
+      }
+
+      isSimulating = true;
+      grid[r][colIdx] = fireColor;
+      render();
+
+      const firstMatches = findMatches(grid);
+      if (firstMatches.length === 0) {
+        isSimulating = false;
+        setStatus(`${colIdx + 1}列目に ${fireColor} を追加（続けてもう1個置けます）`, 'warn');
+        render();
+        return;
+      }
+
+      await sleep(220);
+      while (true) {
+        const matches = findMatches(grid);
+        if (matches.length === 0) break;
+        currentChain++;
+        poppingSet = new Set(matches.flat().map(([mr, mc]) => `${mr},${mc}`));
+        setStatus(`🔥 ${currentChain} 連鎖！`, 'warn');
+        render();
+        await sleep(340);
+
+        matches.flat().forEach(([mr, mc]) => { grid[mr][mc] = null; });
+        poppingSet.clear();
+        applyGravity(grid);
+        render();
+        await sleep(260);
+      }
+
+      isSimulating = false;
+      const p = getProb();
+      const isNewBest = saveBestRecord(p.id, currentChain, p.goalChains);
+      const bestNotice = isNewBest ? ' 🏆自己ベスト更新！' : '';
+
+      if (currentChain >= p.goalChains) {
+        setStatus(`🎉 ${currentChain}連鎖 達成！${bestNotice}（「盤面コピー」で保存可）`, 'ok');
+      } else {
+        setStatus(`結果: ${currentChain}連鎖（目標: ${p.goalChains}連鎖）${bestNotice}`, isNewBest ? 'ok' : 'err');
+      }
+      renderTabs();
+      render();
+    }
+
+    function findMatches(g) {
+      const visited = Array.from({ length: VISIBLE_ROWS }, () => Array(COLS).fill(false));
+      const matches = [];
+      const dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+
+      for (let r = 0; r < VISIBLE_ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const color = g[r][c];
+          if (!color || visited[r][c]) continue;
+          const group = [];
+          const q = [[r, c]];
+          visited[r][c] = true;
+          while (q.length) {
+            const [cr, cc] = q.shift();
+            group.push([cr, cc]);
+            for (const [dr, dc] of dirs) {
+              const nr = cr + dr, nc = cc + dc;
+              if (nr >= 0 && nr < VISIBLE_ROWS && nc >= 0 && nc < COLS && !visited[nr][nc] && g[nr][nc] === color) {
+                visited[nr][nc] = true;
+                q.push([nr, nc]);
+              }
+            }
+          }
+          if (group.length >= 4) matches.push(group);
+        }
+      }
+      return matches;
+    }
+
+    function applyGravity(g) {
+      for (let c = 0; c < COLS; c++) {
+        let writeR = 0;
+        for (let r = 0; r < INTERNAL_ROWS; r++) {
+          if (g[r][c]) {
+            const val = g[r][c];
+            g[r][c] = null;
+            g[writeR][c] = val;
+            writeR++;
+          }
+        }
+      }
+    }
+
+    const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+
+    // =========================================================================
+    // レンダリング
+    // =========================================================================
+    function renderTabs() {
+      const wrap = $('tabs');
+      wrap.innerHTML = '';
+      const records = loadBestRecords();
+
+      PROBLEMS.forEach((p, i) => {
+        const btn = document.createElement('button');
+        const catClass = p.category !== 'base' ? ` ${p.category}` : '';
+        btn.className = 'tab-btn' + catClass + (i === currentProbIdx ? ' active' : '');
+        btn.onclick = () => loadProblem(i, false, false);
+
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = p.tab;
+        btn.appendChild(titleSpan);
+
+        const rec = records[p.id];
+        if (rec && rec.bestChain > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'tab-best' + (rec.cleared ? ' cleared' : '');
+          badge.textContent = rec.cleared ? `★${rec.bestChain}` : `B:${rec.bestChain}`;
+          btn.appendChild(badge);
+        }
+
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderNextPair(elId, pair) {
+      const el = $(elId);
+      el.innerHTML = '';
+      if (!pair) {
+        el.innerHTML = '<span style="font-size:10px;color:#475569;">END</span>';
+        return;
+      }
+      const sub = document.createElement('div');
+      sub.className = `puyo mini ${pair[1]}`;
+      sub.textContent = pair[1];
+      const piv = document.createElement('div');
+      piv.className = `puyo mini ${pair[0]} pivot-mark`;
+      piv.textContent = pair[0];
+      el.appendChild(sub);
+      el.appendChild(piv);
+    }
+
+    function renderFireControls() {
+      const colorsEl = $('fireColors');
+      colorsEl.innerHTML = '';
+      ['R', 'G', 'B', 'Y', 'P'].forEach(col => {
+        const btn = document.createElement('button');
+        btn.className = `color-pick ${col}` + (fireColor === col ? ' selected' : '');
+        btn.textContent = col;
+        btn.onclick = () => { fireColor = col; renderFireControls(); };
+        colorsEl.appendChild(btn);
+      });
+
+      const colsEl = $('fireCols');
+      colsEl.innerHTML = '';
+      for (let c = 0; c < COLS; c++) {
+        const btn = document.createElement('button');
+        btn.className = 'col-drop-btn';
+        btn.textContent = `${c + 1}列`;
+        btn.disabled = isSimulating;
+        btn.onclick = () => dropFirePuyo(c);
+        colsEl.appendChild(btn);
+      }
+    }
+
+    function buildFocusMap(p) {
+      const map = new Map();
+      const lastHistory = history[history.length - 1];
+      const alreadyFired = lastHistory && lastHistory.isFireDemo;
+      if ((!showHint && !isDemoMode) || isFireMode || isSimulating || alreadyFired) return map;
+      const groups = p.stepFocus && p.stepFocus[tsumoIdx];
+      if (!groups) return map;
+
+      groups.forEach((grp) => {
+        const cellSet = new Set(grp.cells.map(([c, r]) => `${r - 1},${c - 1}`));
+        let labelR = -1, labelC = 99;
+        grp.cells.forEach(([c, r]) => {
+          const rr = r - 1, cc = c - 1;
+          if (rr > labelR || (rr === labelR && cc < labelC)) {
+            labelR = rr;
+            labelC = cc;
+          }
+        });
+
+        grp.cells.forEach(([c, r]) => {
+          const rr = r - 1, cc = c - 1;
+          const key = `${rr},${cc}`;
+          map.set(key, {
+            top: !cellSet.has(`${rr + 1},${cc}`),
+            bottom: !cellSet.has(`${rr - 1},${cc}`),
+            left: !cellSet.has(`${rr},${cc - 1}`),
+            right: !cellSet.has(`${rr},${cc + 1}`),
+            label: (rr === labelR && cc === labelC) ? grp.label : null,
+            alignRight: cc >= 4
+          });
+        });
+      });
+      return map;
+    }
+
+    function render() {
+      const p = getProb();
+      const records = loadBestRecords();
+      const rec = records[p.id];
+
+      $('probTitle').textContent = p.title;
+      $('goalNum').textContent = p.goalChains;
+      $('chainNum').textContent = currentChain;
+      $('bestLine').textContent = rec && rec.bestChain > 0
+        ? `BEST: ${rec.bestChain}連鎖${rec.cleared ? ' ★' : ''}`
+        : 'BEST: --';
+      $('remainText').textContent = `手数: ${tsumoIdx}/${tsumoQueue.length}`;
+
+      renderNextPair('next1', tsumoQueue[tsumoIdx]);
+      renderNextPair('next2', tsumoQueue[tsumoIdx + 1]);
+
+      const hintBox = $('hintBox');
+      const conflictEl = $('hintConflict');
+      const shouldShowBox = (showHint || isDemoMode) && !isFireMode;
+
+      if (shouldShowBox) {
+        hintBox.className = 'hint-box show' + (isDemoMode ? ' demo-style' : '');
+        $('hintBoxTitle').textContent = isDemoMode
+          ? '🎓 お手本ステップ解説（黄色点線枠＝今意識する連鎖）'
+          : '💡 思考ガイド（黄色点線枠＝今意識する連鎖）';
+        $('hintSummary').textContent = p.hintSummary;
+
+        const conflictText = p.conflictNotes && p.conflictNotes[tsumoIdx];
+        if (conflictText) {
+          conflictEl.textContent = conflictText;
+          conflictEl.className = 'hint-conflict show';
+        } else {
+          conflictEl.className = 'hint-conflict';
+        }
+
+        const tipIndex = Math.min(tsumoIdx, p.stepTips.length - 1);
+        $('hintStepTip').textContent = p.stepTips[tipIndex] || '';
+      } else {
+        hintBox.className = 'hint-box';
+      }
+
+      const ghosts = getGhostCells();
+      const ghostMap = new Map(ghosts.map(g => [`${g.r},${g.c}`, g]));
+      const showGuidePuyos = (isDemoMode || (showHint && tsumoIdx < p.fixedTsumos.length)) && !isFireMode;
+      const hintMap = showGuidePuyos
+        ? new Map(p.hints.map(([c, r, color]) => [`${r-1},${c-1}`, color]))
+        : new Map();
+      const focusMap = buildFocusMap(p);
+
+      const ngMap = new Map();
+      if ((showHint || isDemoMode) && !isFireMode && p.ngGuides && p.ngGuides[tsumoIdx]) {
+        p.ngGuides[tsumoIdx].forEach(([c, r, label]) => {
+          ngMap.set(`${r-1},${c-1}`, label);
+        });
+      }
+
+      const boardWrap = $('boardWrap');
+      boardWrap.className = 'board-wrap' + (isFireMode ? ' fire-mode' : isDemoMode ? ' demo-mode' : '');
+
+      const boardEl = $('board');
+      boardEl.innerHTML = '';
+
+      for (let r = VISIBLE_ROWS - 1; r >= 0; r--) {
+        for (let c = 0; c < COLS; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          const key = `${r},${c}`;
+
+          if (isFireMode) {
+            cell.onclick = () => dropFirePuyo(c);
+          }
+
+          if (focusMap.has(key)) {
+            const f = focusMap.get(key);
+            const frame = document.createElement('div');
+            frame.className = 'focus-frame';
+            const dashed = '2px dashed #fde047';
+            frame.style.borderTop = f.top ? dashed : 'none';
+            frame.style.borderBottom = f.bottom ? dashed : 'none';
+            frame.style.borderLeft = f.left ? dashed : 'none';
+            frame.style.borderRight = f.right ? dashed : 'none';
+            cell.appendChild(frame);
+
+            if (f.label) {
+              const badge = document.createElement('div');
+              badge.className = 'focus-badge' + (f.alignRight ? ' align-right' : '');
+              badge.textContent = f.label;
+              cell.appendChild(badge);
+            }
+          }
+
+          if (hintMap.has(key) && !grid[r][c]) {
+            const h = document.createElement('div');
+            h.className = `puyo hint ${hintMap.get(key)}`;
+            h.textContent = hintMap.get(key);
+            cell.appendChild(h);
+          }
+
+          if (ngMap.has(key) && !grid[r][c]) {
+            const ng = document.createElement('div');
+            ng.className = 'ng-mark';
+            ng.textContent = ngMap.get(key);
+            cell.appendChild(ng);
+          }
+
+          if (grid[r][c]) {
+            const d = document.createElement('div');
+            const isJust = justPlacedSet.has(key) ? ' just-placed' : '';
+            d.className = `puyo ${grid[r][c]}` + isJust + (poppingSet.has(key) ? ' pop' : '');
+            d.textContent = grid[r][c];
+            cell.appendChild(d);
+          } else if (ghostMap.has(key)) {
+            const g = ghostMap.get(key);
+            const d = document.createElement('div');
+            d.className = `puyo ghost ${g.color}` + (g.isPivot ? ' pivot-mark' : '');
+            d.textContent = g.color;
+            cell.appendChild(d);
+          }
+
+          boardEl.appendChild(cell);
+        }
+      }
+
+      $('normalControls').style.display = (!isFireMode && !isDemoMode) ? 'grid' : 'none';
+      $('demoPanel').className = 'demo-panel' + (isDemoMode ? ' show' : '');
+      $('firePanel').className = 'fire-panel' + (isFireMode ? ' show' : '');
+
+      $('btnDemoMode').textContent = isDemoMode ? '⏹ お手本終了' : '▶️ お手本再生';
+      $('btnDemoMode').disabled = isSimulating || isFireMode || (!p.demoMoves || p.demoMoves.length === 0);
+      if (isDemoMode) {
+        const lastHistory = history[history.length - 1];
+        const alreadyFired = lastHistory && lastHistory.isFireDemo;
+        $('btnDemoNext').textContent = tsumoIdx < p.demoMoves.length ? `▶ 次のお手本 (${tsumoIdx + 1}/${p.demoMoves.length})` : '🔥 発火を実演';
+        $('btnDemoNext').disabled = isSimulating || alreadyFired;
+        $('btnDemoPrev').disabled = isSimulating || history.length === 0;
+        $('btnDemoTakeover').disabled = isSimulating || alreadyFired;
+      }
+
+      $('btnFireMode').textContent = isFireMode ? '発火終了' : '発火テスト';
+      $('btnRestoreFire').style.display = isFireMode ? 'block' : 'none';
+      $('btnRestoreFire').disabled = isSimulating;
+
+      const controlsDisabled = isSimulating || isBusted || isFireMode || isDemoMode || tsumoIdx >= tsumoQueue.length;
+      ['btnLeft', 'btnRight', 'btnRotL', 'btnRotR', 'btnDrop'].forEach(id => {
+        $(id).disabled = controlsDisabled;
+      });
+      $('btnFireMode').disabled = isSimulating || isBusted || isDemoMode;
+      $('btnUndo').disabled = isSimulating || isFireMode || isDemoMode || history.length === 0;
+      $('btnHint').textContent = showHint ? 'ヒント: ON' : 'ヒント: OFF';
+      $('btnHint').className = 'sub-btn' + (showHint ? ' active' : '');
+      $('btnHint').disabled = isFireMode || isDemoMode;
+      $('btnCopyBoard').disabled = isSimulating;
+      $('btnReshuffle').disabled = isSimulating || isDemoMode;
+
+      if (isFireMode) renderFireControls();
+    }
+
+    $('btnLeft').onclick = () => moveX(-1);
+    $('btnRight').onclick = () => moveX(1);
+    $('btnRotL').onclick = () => rotate(-1);
+    $('btnRotR').onclick = () => rotate(1);
+    $('btnDrop').onclick = dropTsumo;
+    $('btnUndo').onclick = undo;
+    $('btnDemoMode').onclick = toggleDemoMode;
+    $('btnDemoNext').onclick = demoNextStep;
+    $('btnDemoPrev').onclick = demoPrevStep;
+    $('btnDemoTakeover').onclick = demoTakeover;
+    $('btnFireMode').onclick = toggleFireMode;
+    $('btnRestoreFire').onclick = restoreBeforeFire;
+    $('btnCopyBoard').onclick = copyBoardForReview;
+    $('btnCloseModal').onclick = () => { $('copyModal').className = 'modal-bg'; };
+    $('btnReset').onclick = () => loadProblem(currentProbIdx, true, isDemoMode);
+    $('btnReshuffle').onclick = () => loadProblem(currentProbIdx, false, false);
+    $('btnHint').onclick = () => { showHint = !showHint; render(); };
+
+    window.addEventListener('keydown', (e) => {
+      if (isFireMode || isDemoMode) return;
+      if (e.key === 'ArrowLeft') moveX(-1);
+      else if (e.key === 'ArrowRight') moveX(1);
+      else if (e.key === 'ArrowUp' || e.key === 'x' || e.key === 'X') rotate(1);
+      else if (e.key === 'z' || e.key === 'Z') rotate(-1);
+      else if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); dropTsumo(); }
+      else if (e.key === 'Backspace') undo();
+    });
+
+    loadProblem(0, false, false);
+  </script>
+</body>
+</html>
